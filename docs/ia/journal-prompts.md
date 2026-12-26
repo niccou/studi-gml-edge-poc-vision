@@ -146,3 +146,15 @@ principe X de la constitution. Une entrée par échange significatif.
   corrigée (la valeur `present` du fichier, fixée par le contrat, ne change pas) ; D8 écrite avec
   3 options, rien codé.
 - **Décision de Nicolas** : D8 à trancher.
+
+## 2026-12-26 — D8 tranchée : trace et ronds aux points GPS
+
+- **Tâche** : appliquer la décision D8 de Nicolas dans la PR étape 2 (tâches T050, T051 ajoutées).
+- **Outil et version** : Claude Code, modèle Claude Opus 5.5 (`claude-opus-5-5`).
+- **Demande** : D8 = B : trace en trait fin pointillé gris ; rond gris aux points non atteints ;
+  chaque point atteint prend la couleur du badge de son niveau et la garde ; R remet tout en gris.
+- **Résultat** : test d'abord (`pointTone`, 4 tests), puis `badgeTone`/`pointTone` dans
+  `replay-model.js` et le dessin dans `app.js` ; contrat `viewer-ui.md` § Trace. Choix de l'agent,
+  à relire : gris `#6f6f6f` (« discret » du thème nuit) ; un rond ne se colore qu'une fois le rejeu
+  lancé (horloge > 0), sinon le premier point serait vert au chargement et juste après R.
+- **Décision de Nicolas** : D8 = B (ci-dessus).

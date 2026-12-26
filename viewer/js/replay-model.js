@@ -161,3 +161,22 @@ export function applyKey(state, key) {
   }
   return state;
 }
+
+/** Badge colour of an alert level given by the engine: 0 green, 1 and 2 orange, 3 red (FR-010b). */
+export function badgeTone(alertLevel) {
+  if (alertLevel === 3) {
+    return 'red';
+  }
+  return alertLevel === 1 || alertLevel === 2 ? 'orange' : 'green';
+}
+
+/**
+ * Colour of the dot of a GPS point on the map (D8): grey until the replay has reached it, then the badge
+ * colour of its own level, kept until R. At load and after R (clock 0) every dot is grey.
+ */
+export function pointTone(points, index, state) {
+  if (state.clock <= 0 || index > state.reached) {
+    return 'grey';
+  }
+  return badgeTone(points[index].alertLevel);
+}

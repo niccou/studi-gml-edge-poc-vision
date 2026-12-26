@@ -12,6 +12,9 @@ const ICONS = {
 };
 const TRUCK = '<svg viewBox="0 0 32 24" width="32" height="24"><rect x="1" y="4" width="19" height="13" rx="2" fill="#16352a"/><path d="M20 8h6l5 5v4H20z" fill="#1f7a4d"/><circle cx="8" cy="19" r="3" fill="#16352a" stroke="#fff" stroke-width="1.5"/><circle cx="25" cy="19" r="3" fill="#16352a" stroke="#fff" stroke-width="1.5"/></svg>';
 
+// D8: grey trace and dots; a reached dot takes the badge colour of its level (hud.css values).
+const DOT_COLOURS = { grey: '#6f6f6f', green: '#2ecc71', orange: '#f28c28', red: '#e74c3c' };
+
 const element = (id) => document.getElementById(id);
 
 function showMessage(text) {
@@ -84,6 +87,15 @@ function createMap(replay) {
   return map;
 }
 
+// D8: the whole trace in a thin dotted grey line, one small dot per GPS point (decisions are taken there).
+function drawTrace(map, points) {
+  const latLngs = points.map((p) => [p.lat, p.lon]);
+  L.polyline(latLngs, { color: DOT_COLOURS.grey, weight: 2, dashArray: '2 6', interactive: false }).addTo(map);
+  return latLngs.map((latLng) => L.circleMarker(latLng, {
+    radius: 4, weight: 1, color: DOT_COLOURS.grey, fillColor: DOT_COLOURS.grey, fillOpacity: 1, interactive: false,
+  }).addTo(map));
+}
+
 async function loadReplay() {
   const response = await fetch('/replay.json', { cache: 'no-store' });
   if (!response.ok) {
@@ -102,6 +114,7 @@ async function start() {
   }
 
   const map = createMap(replay);
+  const dots = drawTrace(map, replay.points);
   const first = replay.points[0];
   const marker = L.marker([first.lat, first.lon], {
     icon: L.divIcon({ className: 'truck', html: TRUCK, iconSize: [32, 24], iconAnchor: [16, 12] }),
@@ -111,7 +124,18 @@ async function start() {
   let state = model.initialState();
   let shownReached = -1;
   let shownJournal = -1;
+  let shownDots = null;
   const render = () => {
+    const dotsKey = `${state.reached}:${state.clock > 0}`;
+    if (dotsKey !== shownDots) {
+      dots.forEach((dot, index) => {
+        const colour = DOT_COLOURS[model.pointTone(replay.points, index, state)];
+        if (dot.options.fillColor !== colour) {
+          dot.setStyle({ color: colour, fillColor: colour });
+        }
+      });
+      shownDots = dotsKey;
+    }
     const position = model.markerPosition(replay.points, state.clock);
     marker.setLatLng([position.lat, position.lon]);
     if (state.reached !== shownReached) {

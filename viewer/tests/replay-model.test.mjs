@@ -195,3 +195,36 @@ test('any other key leaves the state unchanged', () => {
 test('isHandledKey tells which keys the page takes over', () => {
   assert.deepEqual([' ', '1', '2', '3', 'r', 'R', 'a'].map(model.isHandledKey), [true, true, true, true, true, true, false]);
 });
+
+// --- T050: trace dots (D8) -------------------------------------------------
+
+const at = (clock, reached) => ({ ...model.initialState(), clock, reached });
+
+test('a dot is grey until its point is reached', () => {
+  const points = lyonPoints();
+  assert.deepEqual([0, 1, 2, 3, 4].map((index) => model.pointTone(points, index, at(12, 1))),
+    ['green', 'green', 'grey', 'grey', 'grey']);
+});
+
+test('a reached dot takes the badge colour of its own level and keeps it', () => {
+  const points = lyonPoints();
+  assert.deepEqual([0, 1, 2, 3, 4].map((index) => model.pointTone(points, index, at(40, 4))),
+    ['green', 'green', 'orange', 'red', 'red']);
+  const level1 = [point(), point({ t: 10, alertLevel: 1 })];
+  assert.equal(model.pointTone(level1, 1, at(10, 1)), 'orange');
+});
+
+test('at load and after R every dot is grey, the first one included', () => {
+  const points = lyonPoints();
+  const reset = model.applyKey({ ...at(40, 4), ended: true }, 'R');
+  for (const state of [model.initialState(), reset]) {
+    assert.deepEqual(points.map((_, index) => model.pointTone(points, index, state)),
+      ['grey', 'grey', 'grey', 'grey', 'grey']);
+  }
+});
+
+test('the first dot turns green as soon as the replay starts', () => {
+  const points = lyonPoints();
+  const playing = model.advance({ ...model.initialState(), playing: true }, points, 0.1);
+  assert.equal(model.pointTone(points, 0, playing), 'green');
+});
