@@ -132,3 +132,17 @@ principe X de la constitution. Une entrée par échange significatif.
   exporteur et 24 tests page au vert ; `engine/` inchangé. Page non vue dans un navigateur par
   l'agent (aucun navigateur dans le conteneur) : contrôle visuel à faire par Nicolas.
 - **Décision de Nicolas** : à relire dans la PR de cette étape.
+
+## 2026-12-26 — Revue de la PR étape 2 : correctifs et D8
+
+- **Tâche** : retours de Nicolas sur la PR « Visionneuse, étape 2 ».
+- **Outil et version** : Claude Code, modèle Claude Opus 5.5 (`claude-opus-5-5`).
+- **Demande** : (1) bloquant : `[hidden] { display: none !important; }` dans `page.css`, le cadre
+  `.message` en `display: flex` masquait la carte ; test qui échoue si `#message` est visible au
+  chargement d'un rejeu valide ; (2) console « présent » au lieu de « present » ; (3) noter en D8 la
+  proposition « trace en pointillé + rond à chaque point GPS ».
+- **Résultat** : règle ajoutée ; `viewer/tests/page-layout.test.mjs` (contrôle statique, pas de
+  navigateur dans le conteneur ni la CI) vérifié en échec sans la règle et au vert avec ; console
+  corrigée (la valeur `present` du fichier, fixée par le contrat, ne change pas) ; D8 écrite avec
+  3 options, rien codé.
+- **Décision de Nicolas** : D8 à trancher.

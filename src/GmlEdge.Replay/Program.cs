@@ -102,7 +102,7 @@ static void PrintSummary(ReplayFile replay, string output)
     Console.WriteLine(string.Create(CultureInfo.InvariantCulture,
         $"  {summary.PointCount} points, {summary.DurationSeconds:0.#} s, OUT {states.Out} / APPROACH {states.Approach} / IN {states.In}"));
     Console.WriteLine(
-        $"  {summary.HarshBrakingCount} freinage(s) violent(s), dont {summary.UnplacedBrakingCount} sans position ; accéléromètre {summary.Accelerometer}");
+        $"  {summary.HarshBrakingCount} freinage(s) violent(s), dont {summary.UnplacedBrakingCount} sans position ; accéléromètre {(summary.Accelerometer == "present" ? "présent" : "absent")}");
     Console.WriteLine(string.Create(CultureInfo.InvariantCulture,
         $"  Distances d'approche : niveau 1 {replay.Parameters.Level1WarnDistanceMeters:0} m, niveau 2 {replay.Parameters.Level2WarnDistanceMeters:0} m"));
 }

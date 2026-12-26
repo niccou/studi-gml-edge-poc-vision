@@ -13,6 +13,9 @@
 
 * { box-sizing: border-box; }
 
+/* The hidden attribute must win over any display rule (.message and .banner use display: flex). */
+[hidden] { display: none !important; }
+
 html, body {
   height: 100%;
   margin: 0;
