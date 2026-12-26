@@ -128,6 +128,10 @@ export function advance(state, points, elapsedSeconds, summary = null) {
   const clock = Math.min(end, state.clock + elapsedSeconds * state.speed);
   const reached = reachedIndex(points, clock);
   const journal = [...state.journal];
+  if (state.clock <= 0 && clock > 0) {
+    // The first point is reached at load: its braking is written when the replay starts.
+    journal.push(...journalLines(points[0], points[0]));
+  }
   for (let index = state.reached + 1; index <= reached; index++) {
     journal.push(...journalLines(points[index - 1], points[index]));
   }
@@ -179,4 +183,21 @@ export function pointTone(points, index, state) {
     return 'grey';
   }
   return badgeTone(points[index].alertLevel);
+}
+
+/**
+ * Indexes of the reached points that carry a harsh braking (FR-012, D3); a braking without a point
+ * leaves no mark. Empty at load and after R (clock 0), like the dots of D8.
+ */
+export function brakingMarks(points, state) {
+  if (state.clock <= 0) {
+    return [];
+  }
+  const marks = [];
+  for (let index = 0; index <= state.reached; index++) {
+    if (points[index].harshBraking) {
+      marks.push(index);
+    }
+  }
+  return marks;
 }

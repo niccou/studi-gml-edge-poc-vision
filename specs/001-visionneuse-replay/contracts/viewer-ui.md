@@ -28,6 +28,8 @@ Espace ne fait pas défiler la page. Aucune action n'exige la souris.
   atteint, couleur du badge de son niveau (`#2ecc71` niveau 0, `#f28c28` niveaux 1 et 2, `#e74c3c`
   niveau 3), gardée jusqu'à R. R remet tous les ronds en gris. Aucun rond entre deux points : le
   moteur décide aux points seulement.
+- Freinage (D9) : anneau `#16352a` (encre de la charte), rayon 9 px, trait 2 px, sans remplissage,
+  autour du rond de chaque point atteint auquel un freinage est rattaché ; gardé jusqu'à R.
 
 ## HUD
 

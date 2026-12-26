@@ -158,3 +158,29 @@ principe X de la constitution. Une entrée par échange significatif.
   à relire : gris `#6f6f6f` (« discret » du thème nuit) ; un rond ne se colore qu'une fois le rejeu
   lancé (horloge > 0), sinon le premier point serait vert au chargement et juste après R.
 - **Décision de Nicolas** : D8 = B (ci-dessus).
+
+## 2026-12-26 — Réalisation, étape 3 : US3 sans T041 (T035 à T039)
+
+- **Tâche** : `/speckit-implement`, phase 5 de `tasks.md`, trois PR empilées US3, US4, finitions
+  (sans T041 ni T048), sans fusion ; arrêt seulement sur une décision non tranchée.
+- **Outil et version** : Claude Code, modèle Claude Opus 5.5 (`claude-opus-5-5`).
+- **Résultat** : export Sensor Logger fictif (positions au sud de la MEL choisies avec le moteur à
+  3 336, 1 334, 890, 334 m dehors puis 789 et 1 378 m dedans ; un freinage à 31 s) passé dans
+  `scripts/convertir-sensorlogger.cs` ; tests Lille (2 832 sommets, niveaux 0 à 3, freinage au
+  point 4), vitesse (× 3,6, `null` si absente, non numérique ou négative), `brakingMarks` ; lecture
+  de `speed` par rang (`TraceSpeed`) ; correctif : un freinage au premier point entre au journal ;
+  copie des fichiers de test sous `testdata/` réparée. 59 tests exporteur, 35 tests page.
+- **Arrêt** : aspect de la marque de freinage non fixé → D9 ouverte, dessin non codé (principe I).
+- **Décision de Nicolas** : D9 à trancher.
+
+## 2026-12-26 — D9 tranchée : marque de freinage ; en-tête du convertisseur
+
+- **Tâche** : appliquer D9 dans la PR étape 3 (T039) et corriger l'en-tête du convertisseur.
+- **Outil et version** : Claude Code, modèle Claude Opus 5.5 (`claude-opus-5-5`).
+- **Demande** : D9 = A, anneau `#16352a` de 9 px autour du rond du point, effacé par R ; dans
+  `scripts/convertir-sensorlogger.cs`, « à garder hors du dépôt » devient « les fichiers produits
+  restent dans data-perso/, jamais commités » (ce sont les données qu'il faut garder hors du dépôt).
+- **Résultat** : anneaux dessinés depuis `brakingMarks` (déjà testé), ajoutés au point atteint,
+  retirés sur R ; contrôle statique dans `page-layout.test.mjs` ; contrat `viewer-ui.md` complété ;
+  changements reportés sur les branches des étapes 4 et 5.
+- **Décision de Nicolas** : D9 = A (ci-dessus).

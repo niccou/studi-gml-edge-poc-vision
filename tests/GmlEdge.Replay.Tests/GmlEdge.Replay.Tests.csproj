@@ -15,7 +15,9 @@
   <ItemGroup>
     <Using Include="Xunit" />
     <None Include="../../data/**" LinkBase="data" CopyToOutputDirectory="PreserveNewest" />
-    <None Include="data/**" LinkBase="testdata" CopyToOutputDirectory="PreserveNewest" />
+    <!-- Test files of this project, served under testdata/ (not data/, which holds the repository data). -->
+    <None Remove="data/**" />
+    <None Include="data/**" Link="testdata/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
     <None Include="../../engine/VERSION.md" Link="engine/VERSION.md" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 

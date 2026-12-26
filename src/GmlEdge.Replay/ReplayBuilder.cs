@@ -20,6 +20,12 @@ internal static class ReplayBuilder
         var zoneReading = await ReadZoneAsync(options.Zone, cancellationToken);
         var gpsPoints = await ReadTraceAsync(options.Gps, cancellationToken);
         var times = Guard(options.Gps, () => TraceTime.Parse([.. gpsPoints.Select(point => point.Time)]));
+        // The engine has already read the file whole, with every point valid: rank i is element i.
+        var speeds = TraceSpeed.Read(options.Gps);
+        if (speeds.Count != gpsPoints.Count)
+        {
+            throw new InputFileException(options.Gps, "nombre de points différent de celui lu par le moteur");
+        }
         var brakings = options.Accelerometer is { } accelerometer
             ? DetectBrakings(accelerometer, options)
             : null;
@@ -47,7 +53,7 @@ internal static class ReplayBuilder
                 T: times.Seconds[index],
                 Lat: gps.Position.Latitude,
                 Lon: gps.Position.Longitude,
-                SpeedKmh: null,
+                SpeedKmh: speeds[index],
                 ZfeState: StateName(level2.State),
                 ZoneEvent: EventName(zoneEvent),
                 DistanceToEdgeMeters: level2.DistanceToEdgeMeters(gps.Position),

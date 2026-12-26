@@ -14,6 +14,8 @@ const TRUCK = '<svg viewBox="0 0 32 24" width="32" height="24"><rect x="1" y="4"
 
 // D8: grey trace and dots; a reached dot takes the badge colour of its level (hud.css values).
 const DOT_COLOURS = { grey: '#6f6f6f', green: '#2ecc71', orange: '#f28c28', red: '#e74c3c' };
+// D9: a harsh braking mark is a dark ring (charter ink) around the dot of its point, cleared by R.
+const BRAKING_RING = { radius: 9, weight: 2, color: '#16352a', fill: false, interactive: false };
 
 const element = (id) => document.getElementById(id);
 
@@ -96,6 +98,22 @@ function drawTrace(map, points) {
   }).addTo(map));
 }
 
+// D9: keeps one ring per marked point; adds the new ones, removes those R cleared.
+function syncBrakingRings(map, rings, points, marks) {
+  const wanted = new Set(marks);
+  for (const [index, ring] of rings) {
+    if (!wanted.has(index)) {
+      ring.remove();
+      rings.delete(index);
+    }
+  }
+  for (const index of wanted) {
+    if (!rings.has(index)) {
+      rings.set(index, L.circleMarker([points[index].lat, points[index].lon], BRAKING_RING).addTo(map));
+    }
+  }
+}
+
 async function loadReplay() {
   const response = await fetch('/replay.json', { cache: 'no-store' });
   if (!response.ok) {
@@ -115,6 +133,7 @@ async function start() {
 
   const map = createMap(replay);
   const dots = drawTrace(map, replay.points);
+  const rings = new Map();
   const first = replay.points[0];
   const marker = L.marker([first.lat, first.lon], {
     icon: L.divIcon({ className: 'truck', html: TRUCK, iconSize: [32, 24], iconAnchor: [16, 12] }),
@@ -134,6 +153,7 @@ async function start() {
           dot.setStyle({ color: colour, fillColor: colour });
         }
       });
+      syncBrakingRings(map, rings, replay.points, model.brakingMarks(replay.points, state));
       shownDots = dotsKey;
     }
     const position = model.markerPosition(replay.points, state.clock);

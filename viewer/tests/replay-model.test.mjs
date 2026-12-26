@@ -228,3 +228,34 @@ test('the first dot turns green as soon as the replay starts', () => {
   const playing = model.advance({ ...model.initialState(), playing: true }, points, 0.1);
   assert.equal(model.pointTone(points, 0, playing), 'green');
 });
+
+// --- T037: braking marks (FR-012) ------------------------------------------
+
+const brakingPoints = () => [
+  point({ rank: 1, t: 0, time: '2026-12-20T10:00:00+00:00', harshBraking: true }),
+  point({ rank: 2, t: 10, time: '2026-12-20T10:00:10+00:00' }),
+  point({ rank: 3, t: 20, time: '2026-12-20T10:00:20+00:00', harshBraking: true }),
+  point({ rank: 4, t: 30, time: '2026-12-20T10:00:30+00:00' }),
+];
+
+test('brakingMarks gives one mark per reached point with a harsh braking', () => {
+  const points = brakingPoints();
+  assert.deepEqual(model.brakingMarks(points, at(15, 1)), [0]);
+  assert.deepEqual(model.brakingMarks(points, at(30, 3)), [0, 2]);
+});
+
+test('brakingMarks is empty at load and after R', () => {
+  const points = brakingPoints();
+  assert.deepEqual(model.brakingMarks(points, model.initialState()), []);
+  assert.deepEqual(model.brakingMarks(points, model.applyKey(at(30, 3), 'R')), []);
+});
+
+test('a braking without a point leaves no mark', () => {
+  const points = lyonPoints();
+  assert.deepEqual(model.brakingMarks(points, at(40, 4)), []);
+});
+
+test('a braking on the first point is written to the journal when the replay starts', () => {
+  const state = model.advance({ ...model.initialState(), playing: true }, brakingPoints(), 1);
+  assert.deepEqual(state.journal, ['10:00:00 — Freinage violent']);
+});
