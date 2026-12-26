@@ -242,5 +242,10 @@ principe X de la constitution. Une entrée par échange significatif.
   `#a0a0a0` à 1 rem ; « km/h » est dans le texte de la vitesse (3 rem), rien à changer ;
   FR-016b et `contracts/viewer-ui.md` mis à jour. Le gris `#6f6f6f` reste celui de la trace et des
   ronds (D8).
-- **Point signalé à Nicolas** : la constitution (principe XII) cite encore « texte discret
-  `#6f6f6f` » ; l'amender relève de sa décision.
+- **Point signalé à Nicolas** : la constitution (principe XII) citait « texte discret `#6f6f6f` »
+  pour tout le HUD.
+- **Décision de Nicolas** : amender la constitution. Principe XII complété (mentions en `#a0a0a0`,
+  1 rem minimum, aucun texte du HUD sous 1 rem) ; version 2.0.0 → 2.1.0. L'agent avait proposé un
+  CORRECTIF, mais la règle de versionnement de la constitution réserve le CORRECTIF aux
+  formulations sans effet sur les règles : une couleur et une taille imposées sont une règle
+  étendue, donc MINEUR.
