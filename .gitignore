@@ -483,3 +483,6 @@ $RECYCLE.BIN/
 
 # Personal GPS traces (constitution, principle IV)
 data-perso/
+
+# Generated replay file: may contain a personal trace (constitution, principle IV)
+viewer/replay.json

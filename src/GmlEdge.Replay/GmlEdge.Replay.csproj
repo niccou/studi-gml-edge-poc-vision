@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>GmlEdge.Replay</AssemblyName>
+    <RootNamespace>GmlEdge.Replay</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../../engine/GmlEdge.Core/GmlEdge.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="GmlEdge.Replay.Tests" />
+  </ItemGroup>
+
+</Project>

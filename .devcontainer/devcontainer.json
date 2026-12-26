@@ -26,9 +26,10 @@
     }
   },
   // Les ports passent par le tunnel SSH de VS Code : rien n'est exposé sur l'IP publique du VPS.
-  "forwardPorts": [5000],
+  "forwardPorts": [5000, 8080],
   "portsAttributes": {
-    "5000": { "label": "API orchestrateur" }
+    "5000": { "label": "API orchestrateur" },
+    "8080": { "label": "Visionneuse" }
   },
    "containerEnv": {
     // Connexion Claude Code et réglages conservés dans un volume (survit aux rebuilds).

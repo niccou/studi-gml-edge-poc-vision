@@ -12,7 +12,7 @@ jobs:
     name: Engine copy unchanged (principle III)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Check engine/GmlEdge.Core checksum
         run: scripts/engine-checksum.sh --check
 
@@ -20,7 +20,7 @@ jobs:
     name: No tracked file under data-perso/ (principle IV)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Check that data-perso/ holds no tracked file
         run: |
           tracked="$(git ls-files -- data-perso)"
@@ -30,3 +30,19 @@ jobs:
             exit 1
           fi
           echo "OK: no tracked file under data-perso/"
+
+  tests:
+    name: Exporter and page tests (principles V and VI)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: 10.0.x
+      - name: Exporter tests
+        run: dotnet test GmlEdge.Replay.slnx
+      - uses: actions/setup-node@v5
+        with:
+          node-version: lts/*
+      - name: Page tests
+        run: node --test viewer/tests/*.test.mjs
