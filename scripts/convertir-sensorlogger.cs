@@ -1,6 +1,6 @@
 // Convertit un export CSV de l'application Sensor Logger (Android) vers les fichiers d'entrée de GmlEdge.
 // Usage : dotnet run convertir.cs -- <dossier-export> <dossier-sortie> [rayon-zfe-en-mètres]
-// Outil d'essai : à garder hors du dépôt, comme les fichiers produits (ils montrent de vrais trajets).
+// Outil d'essai : les fichiers produits restent dans data-perso/, jamais commités (ils montrent de vrais trajets).
 using System.Globalization;
 using System.Text;
 

@@ -84,7 +84,8 @@ Aucune souris n'est nécessaire ; le coin bas droit reste vide pour la webcam.
 - **Freinages** : détectés par le moteur sur l'accéléromètre. Un freinage n'est placé sur le point GPS
   le plus proche dans le temps que si toutes les heures de la trace sont des dates-heures complètes
   (ISO 8601 avec fuseau) et s'il tombe dans la période du trajet ; sinon il figure seulement au
-  journal et au résumé (cas du jeu Lyon, heures sans date).
+  journal et au résumé (cas du jeu Lyon, heures sans date). Un freinage placé laisse un anneau sombre
+  autour du rond de son point, jusqu'à R.
 - **Trace** : trait fin pointillé gris ; un rond par point GPS, gris tant que le point n'est pas
   atteint, puis de la couleur du badge de son niveau. Entre deux points, le marqueur glisse mais rien
   n'est décidé : le moteur décide aux points seulement.

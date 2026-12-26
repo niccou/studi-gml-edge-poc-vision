@@ -130,7 +130,7 @@ français, code et commits en anglais.
 ### Implementation for User Story 3
 
 - [X] T038 [US3] Lire le champ `speed` par rang dans `src/GmlEdge.Replay/ReplayBuilder.cs` (lecture `System.Text.Json` du même fichier de trace, positions toujours prises au moteur) et écrire data-model.md § Point de rejeu.`speedKmh` = § Trace GPS.`speed` × 3,6 pour faire passer T036
-- [ ] T039 [US3] Implémenter `brakingMarks` dans `viewer/js/replay-model.js` et afficher les marques de freinage sur la carte dans `viewer/js/app.js`, effacées par R, pour faire passer T037 — **logique `brakingMarks` faite ; dessin bloqué par D9**
+- [X] T039 [US3] Implémenter `brakingMarks` dans `viewer/js/replay-model.js` et afficher les marques de freinage sur la carte dans `viewer/js/app.js`, effacées par R, pour faire passer T037 (anneau de D9)
 - [X] T040 [US3] Ajouter le champ `speed` (m/s, tel que fourni par Sensor Logger ; `null` si la cellule n'est pas un nombre fini) à la sortie de `scripts/convertir-sensorlogger.cs`, sans autre changement ; sortie toujours sous `data-perso/` (FR-003d, D6) — fait le 2026-12-26 ; `timestamp` écrit en ISO 8601 avec fuseau (D7) ; vérifié sur un faux export : `gps.json` lu sans erreur par `GpsTraceReader`, heures GPS et accéléromètre sur la même horloge
 - [ ] T041 [US3] Vérifier sur la trace réelle (quickstart.md § 4 ; marques de freinage sur la carte au point le plus proche dans le temps) : rejeu x20 d'un trajet d'une heure en 3 minutes au plus (SC-006) ; `git status` ne montre ni `data-perso/` ni `viewer/replay.json` (SC-007)
 
