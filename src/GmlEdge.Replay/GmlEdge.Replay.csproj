@@ -11,6 +11,10 @@
   </ItemGroup>
 
   <ItemGroup>
+    <EmbeddedResource Include="../../engine/VERSION.md" LogicalName="engine-version.md" />
+  </ItemGroup>
+
+  <ItemGroup>
     <InternalsVisibleTo Include="GmlEdge.Replay.Tests" />
   </ItemGroup>
 

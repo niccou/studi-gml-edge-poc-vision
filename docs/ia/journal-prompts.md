@@ -119,3 +119,16 @@ principe X de la constitution. Une entrée par échange significatif.
   port 8080 transféré ; job CI de tests ; tests écrits d'abord puis `TraceTime`, `ReplayWriter`,
   `CommandLine`, `ReplayModel` : 24 tests exporteur et 1 test page au vert ; `engine/` inchangé.
 - **Décision de Nicolas** : à relire dans la PR de cette étape.
+
+## 2026-12-26 — Réalisation, étape 2 : US1 et US2 (T015 à T034)
+
+- **Tâche** : `/speckit-implement`, phases 3 et 4 de `specs/001-visionneuse-replay/tasks.md`.
+- **Outil et version** : Claude Code, modèle Claude Opus 5.5 (`claude-opus-5-5`),
+  commande Spec Kit `/speckit-implement`.
+- **Demande** : MVP, deuxième PR empilée (US1 rejeu avec HUD, US2 pilotage clavier).
+- **Résultat** : tests écrits d'abord (référence Lyon, format, rattachement des freinages, serveur
+  local, HUD, horloge, journal, clavier), puis `ReplayBuilder`, `BrakingPlacement`, `LocalServer`,
+  `Program`, page (`index.html`, `page.css`, `hud.css`, `replay-model.js`, `app.js`) ; 53 tests
+  exporteur et 24 tests page au vert ; `engine/` inchangé. Page non vue dans un navigateur par
+  l'agent (aucun navigateur dans le conteneur) : contrôle visuel à faire par Nicolas.
+- **Décision de Nicolas** : à relire dans la PR de cette étape.
