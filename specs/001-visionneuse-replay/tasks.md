@@ -31,12 +31,12 @@ français, code et commits en anglais.
 
 **Purpose**: projets, dépendance Leaflet, CI, réglages du dépôt
 
-- [ ] T001 Créer `src/GmlEdge.Replay/GmlEdge.Replay.csproj` (console .NET 10, `ProjectReference` vers `engine/GmlEdge.Core/GmlEdge.Core.csproj`, aucun paquet NuGet) et `GmlEdge.Replay.slnx` à la racine (exporteur, tests, moteur), selon plan.md § Project Structure
-- [ ] T002 Créer `tests/GmlEdge.Replay.Tests/GmlEdge.Replay.Tests.csproj` (xUnit 2.9.3, Microsoft.NET.Test.Sdk 17.14.1, xunit.runner.visualstudio 3.1.4, `<Using Include="Xunit" />`, références vers l'exporteur et le moteur, copie de `data/**` et de `tests/GmlEdge.Replay.Tests/data/**` dans le dossier de sortie), comme le projet de tests du POC (research.md R6)
-- [ ] T003 [P] Ajouter `viewer/replay.json` à `.gitignore` (il peut contenir une trace personnelle, principe IV)
-- [ ] T004 [P] Ajouter le port 8080 (libellé « Visionneuse ») à `forwardPorts` et `portsAttributes` dans `.devcontainer/devcontainer.json` (D4)
-- [ ] T005 [P] Copier Leaflet 1.9.4 (`leaflet.js`, `leaflet.css`, `images/`) et son fichier `LICENSE` (BSD-2) dans `viewer/vendor/leaflet/`, depuis l'archive officielle de la version 1.9.4 ; noter la source et la version dans `viewer/vendor/leaflet/VERSION.md`
-- [ ] T006 [P] Ajouter à `.github/workflows/ci.yml` un job `tests` : `actions/setup-dotnet` (10.0.x), `dotnet test GmlEdge.Replay.slnx`, `actions/setup-node` (LTS), `node --test viewer/tests/` ; passer `actions/checkout` en v5 dans tous les jobs
+- [X] T001 Créer `src/GmlEdge.Replay/GmlEdge.Replay.csproj` (console .NET 10, `ProjectReference` vers `engine/GmlEdge.Core/GmlEdge.Core.csproj`, aucun paquet NuGet) et `GmlEdge.Replay.slnx` à la racine (exporteur, tests, moteur), selon plan.md § Project Structure
+- [X] T002 Créer `tests/GmlEdge.Replay.Tests/GmlEdge.Replay.Tests.csproj` (xUnit 2.9.3, Microsoft.NET.Test.Sdk 17.14.1, xunit.runner.visualstudio 3.1.4, `<Using Include="Xunit" />`, références vers l'exporteur et le moteur, copie de `data/**` et de `tests/GmlEdge.Replay.Tests/data/**` dans le dossier de sortie), comme le projet de tests du POC (research.md R6)
+- [X] T003 [P] Ajouter `viewer/replay.json` à `.gitignore` (il peut contenir une trace personnelle, principe IV)
+- [X] T004 [P] Ajouter le port 8080 (libellé « Visionneuse ») à `forwardPorts` et `portsAttributes` dans `.devcontainer/devcontainer.json` (D4)
+- [X] T005 [P] Copier Leaflet 1.9.4 (`leaflet.js`, `leaflet.css`, `images/`) et son fichier `LICENSE` (BSD-2) dans `viewer/vendor/leaflet/`, depuis l'archive officielle de la version 1.9.4 ; noter la source et la version dans `viewer/vendor/leaflet/VERSION.md`
+- [X] T006 [P] Ajouter à `.github/workflows/ci.yml` un job `tests` : `actions/setup-dotnet` (10.0.x), `dotnet test GmlEdge.Replay.slnx`, `actions/setup-node` (LTS), `node --test viewer/tests/` ; passer `actions/checkout` en v5 dans tous les jobs
 
 ---
 
@@ -46,14 +46,14 @@ français, code et commits en anglais.
 
 **⚠️ CRITICAL**: aucune user story ne commence avant la fin de cette phase
 
-- [ ] T007 [P] Écrire les tests de `TraceTime` dans `tests/GmlEdge.Replay.Tests/TraceTimeTests.cs` : « HH:mm:ss » et date-heure ISO 8601 → secondes depuis le premier point ; heure absente, illisible ou qui recule → erreur qui nomme le rang du point ; détection « toutes les heures ont une date » (pour D3) — data-model.md § Trace GPS.`timestamp`, § Point de rejeu.`t`
-- [ ] T008 [P] Écrire les tests de `ReplayWriter` dans `tests/GmlEdge.Replay.Tests/ReplayWriterTests.cs` : écriture dans un fichier temporaire du même dossier puis renommage ; fichier existant inchangé si l'écriture échoue ; JSON indenté, UTF-8, fins de ligne `\n` (research.md R7, contracts/replay-format.md)
-- [ ] T009 [P] Écrire les tests de `CommandLine` dans `tests/GmlEdge.Replay.Tests/CommandLineTests.cs` : options et défauts de contracts/exporter-cli.md ; option inconnue, `--zone` ou `--gps` absent, valeur hors limites, `--level2-distance-m` ≥ `--level1-distance-m` → erreur de ligne de commande (code 2)
-- [ ] T010 [P] Créer les types du fichier de rejeu dans `src/GmlEdge.Replay/ReplayModel.cs`, avec les noms JSON exacts de contracts/replay-format.md : data-model.md § Fichier de rejeu.`formatVersion`, `engine`, `parameters`, `zone`, `points`, `brakings`, `summary` ; § Zone (dans le fichier de rejeu).`name`, `vertices`, `closedAutomatically` ; § Point de rejeu.`rank`, `id`, `time`, `t`, `lat`, `lon`, `speedKmh`, `zfeState`, `zoneEvent`, `distanceToEdgeMeters`, `alertLevel`, `harshBraking` ; § Freinage violent.`timestamp`, `accelerationYMps2`, `pointRank` ; § Résumé.`pointCount`, `durationSeconds`, `pointsByState`, `harshBrakingCount`, `accelerometer`, `unplacedBrakingCount`
-- [ ] T011 Implémenter `src/GmlEdge.Replay/TraceTime.cs` (data-model.md § Trace GPS.`timestamp` → § Point de rejeu.`t`) pour faire passer T007
-- [ ] T012 Implémenter `src/GmlEdge.Replay/ReplayWriter.cs` (sérialisation `System.Text.Json` de `ReplayModel`, fichier temporaire puis `File.Move` avec remplacement) pour faire passer T008
-- [ ] T013 Implémenter `src/GmlEdge.Replay/CommandLine.cs` pour faire passer T009
-- [ ] T014 [P] Créer `viewer/js/replay-model.js` (module ES sans dépendance ni accès au DOM, exporte des fonctions pures) et `viewer/tests/replay-model.test.mjs` (`node:test`, `node:assert`) avec un premier test qui importe le module
+- [X] T007 [P] Écrire les tests de `TraceTime` dans `tests/GmlEdge.Replay.Tests/TraceTimeTests.cs` : « HH:mm:ss » et date-heure ISO 8601 → secondes depuis le premier point ; heure absente, illisible ou qui recule → erreur qui nomme le rang du point ; détection « toutes les heures ont une date » (pour D3) — data-model.md § Trace GPS.`timestamp`, § Point de rejeu.`t`
+- [X] T008 [P] Écrire les tests de `ReplayWriter` dans `tests/GmlEdge.Replay.Tests/ReplayWriterTests.cs` : écriture dans un fichier temporaire du même dossier puis renommage ; fichier existant inchangé si l'écriture échoue ; JSON indenté, UTF-8, fins de ligne `\n` (research.md R7, contracts/replay-format.md)
+- [X] T009 [P] Écrire les tests de `CommandLine` dans `tests/GmlEdge.Replay.Tests/CommandLineTests.cs` : options et défauts de contracts/exporter-cli.md ; option inconnue, `--zone` ou `--gps` absent, valeur hors limites, `--level2-distance-m` ≥ `--level1-distance-m` → erreur de ligne de commande (code 2)
+- [X] T010 [P] Créer les types du fichier de rejeu dans `src/GmlEdge.Replay/ReplayModel.cs`, avec les noms JSON exacts de contracts/replay-format.md : data-model.md § Fichier de rejeu.`formatVersion`, `engine`, `parameters`, `zone`, `points`, `brakings`, `summary` ; § Zone (dans le fichier de rejeu).`name`, `vertices`, `closedAutomatically` ; § Point de rejeu.`rank`, `id`, `time`, `t`, `lat`, `lon`, `speedKmh`, `zfeState`, `zoneEvent`, `distanceToEdgeMeters`, `alertLevel`, `harshBraking` ; § Freinage violent.`timestamp`, `accelerationYMps2`, `pointRank` ; § Résumé.`pointCount`, `durationSeconds`, `pointsByState`, `harshBrakingCount`, `accelerometer`, `unplacedBrakingCount`
+- [X] T011 Implémenter `src/GmlEdge.Replay/TraceTime.cs` (data-model.md § Trace GPS.`timestamp` → § Point de rejeu.`t`) pour faire passer T007
+- [X] T012 Implémenter `src/GmlEdge.Replay/ReplayWriter.cs` (sérialisation `System.Text.Json` de `ReplayModel`, fichier temporaire puis `File.Move` avec remplacement) pour faire passer T008
+- [X] T013 Implémenter `src/GmlEdge.Replay/CommandLine.cs` pour faire passer T009
+- [X] T014 [P] Créer `viewer/js/replay-model.js` (module ES sans dépendance ni accès au DOM, exporte des fonctions pures) et `viewer/tests/replay-model.test.mjs` (`node:test`, `node:assert`) avec un premier test qui importe le module
 
 **Checkpoint**: modèle, écriture, heures et ligne de commande testés ; la page a un module testable
 

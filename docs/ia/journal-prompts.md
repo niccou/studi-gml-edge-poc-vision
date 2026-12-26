@@ -107,3 +107,15 @@ principe X de la constitution. Une entrée par échange significatif.
 - **Décision de Nicolas** : toutes les corrections acceptées ; U1 cadrage zone + trajet ; I2 gardé
   comme filet de sécurité ; U2 : contour de l'EPCI MEL (95 communes) de geo.api.gouv.fr, Licence
   Ouverte Etalab 2.0, périmètre approché à signaler dans le README.
+
+## 2026-12-26 — Réalisation, étape 1 : Setup et Foundational (T001 à T014)
+
+- **Tâche** : `/speckit-implement`, phases 1 et 2 de `specs/001-visionneuse-replay/tasks.md`.
+- **Outil et version** : Claude Code, modèle Claude Opus 5.5 (`claude-opus-5-5`),
+  commande Spec Kit `/speckit-implement`.
+- **Demande** : MVP (Setup, Foundational, US1, US2), une PR par étape, PR empilées.
+- **Résultat** : solution `GmlEdge.Replay.slnx` (exporteur, tests xUnit, moteur figé référencé) ;
+  Leaflet 1.9.4 copié (paquet npm, intégrité vérifiée) ; `viewer/replay.json` ignoré par Git ;
+  port 8080 transféré ; job CI de tests ; tests écrits d'abord puis `TraceTime`, `ReplayWriter`,
+  `CommandLine`, `ReplayModel` : 24 tests exporteur et 1 test page au vert ; `engine/` inchangé.
+- **Décision de Nicolas** : à relire dans la PR de cette étape.
