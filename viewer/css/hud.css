@@ -18,7 +18,9 @@
   color: #bdbdbd;
 }
 
-.mention { margin: 0; font-size: 0.85rem; color: #6f6f6f; }
+/* Mentions: #a0a0a0 (contrast 7.1:1 on #121417) and 1rem, readable on video, still below the speed
+   and the badge (FR-016b). */
+.mention { margin: 0; font-size: 1rem; color: #a0a0a0; }
 
 .mention-top { align-self: flex-end; }
 

@@ -179,6 +179,11 @@ français, code et commits en anglais.
 - [X] T055 Écrire `.github/workflows/pages.yml` (push sur `main`) : build et tests, `scripts/pages-site.sh`, `actions/upload-pages-artifact`, auto-test du garde-fou (fichier planté, copie dans `data-perso/`), puis `actions/deploy-pages` (Pages activé par Nicolas, source « GitHub Actions », le 2026-12-26)
 - [X] T056 Compléter `README.md` : lien GitHub Pages (`https://niccou.github.io/studi-gml-edge-poc-vision/`, `?replay=lyon`, `?replay=lille-fictif`), phrase « la trace réelle n'est jamais publiée », source de Pages « GitHub Actions »
 
+## Phase 9: Lisibilité du HUD en vidéo (FR-016b, décision de Nicolas du 2026-12-26)
+
+- [X] T057 Ajouter à `viewer/tests/page-layout.test.mjs` les contrôles de `viewer/css/hud.css` : mentions en `#a0a0a0`, contraste ≥ 7:1 sur `#121417`, taille ≥ 1 rem, plus petites que la vitesse et le badge et plus pâles que la vitesse ; aucune `font-size` du HUD sous 1 rem (l'unité « km/h » est dans le texte de la vitesse)
+- [X] T058 Passer `.mention` de `viewer/css/hud.css` en `#a0a0a0` et 1 rem ; mettre à jour FR-016b et `contracts/viewer-ui.md`
+
 ---
 
 ## Dependencies & Execution Order
