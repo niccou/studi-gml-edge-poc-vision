@@ -55,7 +55,8 @@ dotnet run --project src/GmlEdge.Replay -- \
 ```
 
 La trace `data-perso/douai-lille.json` est préparée au préalable depuis l'export Sensor Logger avec
-`scripts/convertir-sensorlogger.cs` (commande dans le README) ; elle contient `speed` en m/s.
+`scripts/convertir-sensorlogger.cs` (commande dans le README) ; elle contient `speed` en m/s et des
+heures ISO 8601 avec fuseau (D7).
 
 Attendu : zone lue en entier (2 832 sommets, D5) ; vitesse réelle dans le HUD ; à l'approche, badge
 orange « ZFE 2,0 km » (niveau 1), puis zone centrale « ZFE DANS … m » sous 500 m (niveau 2), puis

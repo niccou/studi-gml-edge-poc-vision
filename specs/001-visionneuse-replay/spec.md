@@ -61,6 +61,9 @@ diffusion de contenu, *Content Delivery Network*) ; MEL (Métropole européenne 
   produite par `scripts/convertir-sensorlogger.cs` (conversion C# existante de Nicolas, à laquelle on
   ajoute seulement `speed`), toujours dans `data-perso/` ; commande documentée dans le README.
 - Validés : badge qui suit le niveau d'alerte ; distances « 450 m » sous 1 000 m, « 2,0 km » au-delà.
+- D7 : le convertisseur écrit l'heure de chaque point en ISO 8601 avec fuseau dans `timestamp` (le
+  moteur garde ce champ comme texte) ; les freinages de la trace Lille peuvent donc être placés. Le
+  HUD et le journal n'affichent que l'heure (« HH:mm:ss »).
 
 ## User Scenarios & Testing *(mandatory)*
 

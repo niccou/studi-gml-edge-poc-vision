@@ -20,7 +20,8 @@ moteur `GmlEdge.Core` (FR-003, constitution principe II). Le format exact du fic
   « HH:mm:ss » ou date-heure ISO 8601, et jamais en recul (exporteur, R4). Les freinages ne sont
   rattachés à des points que si tous les `timestamp` sont des dates-heures complètes (D3).
 - `speed` : facultatif (D2), en m/s (D6) ; l'exporteur écrit `speedKmh` = `speed` × 3,6. La trace
-  Lille est produite par `scripts/convertir-sensorlogger.cs` dans `data-perso/`.
+  Lille est produite par `scripts/convertir-sensorlogger.cs` dans `data-perso/`, avec `timestamp` en
+  ISO 8601 avec fuseau (D7), sur la même horloge que l'accéléromètre converti.
 - Tout autre champ (par exemple `expected` dans les données Lyon) est ignoré.
 
 ### Mesures accéléromètre (facultatives)
@@ -53,7 +54,7 @@ moteur `GmlEdge.Core` (FR-003, constitution principe II). Le format exact du fic
 |-------|--------|-------|
 | `rank` | trace | Rang dans le fichier, à partir de 1 |
 | `id` | trace | Texte ou `null`, pour affichage |
-| `time` | trace | Texte d'origine, pour affichage |
+| `time` | trace | Texte d'origine ; la page n'en affiche que « HH:mm:ss » (partie heure d'une date-heure ISO 8601) |
 | `t` | exporteur | Secondes depuis le premier point (premier = 0), croissant au sens large |
 | `lat`, `lon` | trace | Position validée par le moteur |
 | `speedKmh` | trace (D2, D6) | Nombre ou `null` (« — km/h ») |

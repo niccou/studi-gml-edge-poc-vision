@@ -49,5 +49,5 @@ police `Segoe UI, system-ui`. Le reste de ce fichier n'est pas importé.
 
 ## Journal (FR-013)
 
-Une ligne par événement, à l'heure du point (`time`) : changement de `zfeState`, changement de
+Une ligne par événement, à l'heure du point (`time`, partie « HH:mm:ss » seulement) : changement de `zfeState`, changement de
 `alertLevel`, freinage violent ; à la fin, une ligne de résumé (points, durée, freinages).

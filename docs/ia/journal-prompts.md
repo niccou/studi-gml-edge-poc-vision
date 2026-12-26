@@ -77,3 +77,18 @@ principe X de la constitution. Une entrée par échange significatif.
   D5 A ; D6 A pour l'unité, conversion par son script C# copié dans
   `scripts/convertir-sensorlogger.cs` (ajout du seul champ `speed`) ; badge qui suit le niveau et
   format des distances validés ; commit et push demandés, puis `/speckit-tasks`.
+
+## 2026-12-26 — Tâches de la visionneuse, convertisseur Sensor Logger, D7
+
+- **Tâche** : générer `specs/001-visionneuse-replay/tasks.md` ; ajouter `speed` au convertisseur
+  `scripts/convertir-sensorlogger.cs` (code de Nicolas) ; trancher D7.
+- **Outil et version** : Claude Code, modèle Claude Opus 5.5 (`claude-opus-5-5`),
+  commande Spec Kit `/speckit-tasks`.
+- **Demande** : tâches par user story, tests d'abord ; champ `speed` (m/s) seul ajout au
+  convertisseur ; puis heure datée pour placer les freinages (D7).
+- **Résultat** : 49 tâches (Setup 6, Foundational 8, US1 16, US2 4, US3 7, US4 5, Polish 3).
+  Convertisseur : `speed` (m/s, `null` si non numérique) et `timestamp` en ISO 8601 avec fuseau ;
+  vérifié dans `engine/` (sans le modifier) que `timestamp` n'est que du texte d'affichage ;
+  horloges GPS et accéléromètre identiques sur un faux export.
+- **Décision de Nicolas** : D7 A, simplifié en ISO dans `timestamp` puisque le moteur l'accepte ;
+  commit et push, puis `/speckit-analyze` et `/speckit-implement` (MVP d'abord, une PR par étape).

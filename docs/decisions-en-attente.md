@@ -114,3 +114,25 @@ produit `gps.json` au format du moteur). Nicolas le copie dans `scripts/converti
 seul ajout : le champ `speed` (m/s, tel que fourni par Sensor Logger). Sortie toujours dans
 `data-perso/`. Commande documentée dans le README. Le badge qui suit le niveau d'alerte et le format
 des distances (« 450 m » sous 1 000 m, « 2,0 km » au-delà) sont aussi validés.
+
+## D7 — ✅ tranché — Heures sans date dans la trace Lille (suite de D3)
+
+**Constat** : `scripts/convertir-sensorlogger.cs` écrit `"timestamp": "HH:mm:ss"` (heure locale, sans
+date). Avec D3 = A, un freinage n'est placé sur la carte que si la trace a des dates-heures complètes :
+sur la trace Lille, aucun freinage ne serait donc marqué sur la carte (journal et résumé seulement).
+L'accéléromètre, lui, est daté en temps Unix (UTC, temps universel).
+
+| Option | Description | Coût | Risque | Effet sur la vidéo |
+|--------|-------------|------|--------|--------------------|
+| A | Le convertisseur écrit la date-heure ISO 8601 avec décalage (`2026-12-26T12:53:20+01:00`) au lieu de « HH:mm:ss » ; le HUD et le journal affichent seulement l'heure | Très faible (une ligne) | Change le convertisseur au-delà du seul champ `speed` | Freinages marqués sur la carte au bon point |
+| B | Garder « HH:mm:ss » | Nul | Aucun | Freinages au journal seulement, sur Lille comme sur Lyon |
+
+**Conseil de l'agent** : A.
+
+**Décision de Nicolas (2026-12-26)** : A, sous réserve que le moteur accepte l'ISO dans `timestamp`
+(sinon : `timestamp` inchangé et champ facultatif `datetime` lu par l'exporteur seulement). Vérifié
+dans `engine/` sans le modifier : `GpsTraceReader` garde `timestamp` comme texte « pour affichage »
+et ne l'analyse jamais (`GpsReading.cs`) ; l'ISO est donc accepté. Simplification retenue : le
+convertisseur écrit `timestamp` en ISO 8601 avec fuseau (`2026-12-26T12:53:20+01:00`), sans champ
+`datetime`. Horloges vérifiées : GPS et accéléromètre viennent de la même colonne `time` de Sensor
+Logger (nanosecondes Unix) ; sur un faux export, `12:53:20+01:00` = mesure `1766750000` (11:53:20 UTC).
