@@ -2,7 +2,6 @@
 // the logic that can be tested lives in replay-model.js.
 import * as model from './replay-model.js';
 
-const REGENERATE = 'dotnet run --project src/GmlEdge.Replay -- --zone <zone.json> --gps <trace.json>';
 const TILES = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
 const ATTRIBUTION = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
 const ICONS = {
@@ -17,13 +16,14 @@ const DOT_COLOURS = { grey: '#6f6f6f', green: '#2ecc71', orange: '#f28c28', red:
 
 const element = (id) => document.getElementById(id);
 
-function showMessage(text) {
+// Shows a message of replay-model.js (text and regeneration command) in place of the map (FR-017).
+function showMessage(error) {
   const box = element('message');
   box.replaceChildren();
   const title = document.createElement('p');
-  title.textContent = text;
+  title.textContent = error.text;
   const command = document.createElement('code');
-  command.textContent = REGENERATE;
+  command.textContent = error.command;
   box.append(title, command);
   box.hidden = false;
 }
@@ -71,7 +71,7 @@ function createMap(replay) {
   const tiles = L.tileLayer(TILES, { maxZoom: 19, attribution: ATTRIBUTION }).addTo(map);
   tiles.on('tileerror', () => {
     const banner = element('banner');
-    banner.textContent = 'Fond de carte indisponible';
+    banner.textContent = model.tileErrorBanner();
     banner.hidden = false;
   });
 
@@ -96,20 +96,24 @@ function drawTrace(map, points) {
   }).addTo(map));
 }
 
+// Fetches and checks /replay.json; returns { replay } or { error } with a message of replay-model.js.
 async function loadReplay() {
-  const response = await fetch('/replay.json', { cache: 'no-store' });
-  if (!response.ok) {
-    throw new Error(response.status === 404 ? 'Fichier de rejeu introuvable.' : `Fichier de rejeu inaccessible : HTTP ${response.status}.`);
+  let response;
+  try {
+    response = await fetch('/replay.json', { cache: 'no-store' });
+  } catch {
+    return { error: model.loadErrorMessage(null) };
   }
-  return response.json();
+  if (!response.ok) {
+    return { error: model.loadErrorMessage(response.status) };
+  }
+  return model.validateReplay(await response.text());
 }
 
 async function start() {
-  let replay;
-  try {
-    replay = await loadReplay();
-  } catch (error) {
-    showMessage(error instanceof SyntaxError ? `Fichier de rejeu illisible : ${error.message}.` : error.message);
+  const { replay, error } = await loadReplay();
+  if (error) {
+    showMessage(error);
     return;
   }
 

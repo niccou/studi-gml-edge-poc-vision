@@ -46,3 +46,8 @@ jobs:
           node-version: lts/*
       - name: Page tests
         run: node --test viewer/tests/*.test.mjs
+      - name: Exporter output passes the page validation (Lyon, fictive Lille trace)
+        run: |
+          dotnet run --project src/GmlEdge.Replay -- --zone data/lyon/lyon_polygon.json --gps data/lyon/truck_gps.json --accelerometer data/lyon/accelerometer_data.csv --output "$RUNNER_TEMP/lyon.json" --no-open
+          dotnet run --project src/GmlEdge.Replay -- --zone data/lille/zfe-lille.json --gps tests/GmlEdge.Replay.Tests/data/lille-approche/gps.json --accelerometer tests/GmlEdge.Replay.Tests/data/lille-approche/accel.csv --output "$RUNNER_TEMP/lille.json" --no-open
+          node viewer/tests/validate-file.mjs "$RUNNER_TEMP/lyon.json" "$RUNNER_TEMP/lille.json"
