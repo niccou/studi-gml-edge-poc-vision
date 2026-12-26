@@ -15,18 +15,22 @@ Spécification, plan et contrats : `specs/001-visionneuse-replay/`. Décisions :
 
 ## Démonstration en ligne
 
-La visionneuse est publiée sur GitHub Pages, avec deux rejeux de démonstration :
+La visionneuse est publiée sur GitHub Pages, avec trois rejeux de démonstration :
 
 - Lyon (jeu de l'énoncé) : <https://niccou.github.io/studi-gml-edge-poc-vision/?replay=lyon>
+- Lyon à 1 Hz (trace **simulée**, même chemin, un point par seconde ; à regarder en x20) :
+  <https://niccou.github.io/studi-gml-edge-poc-vision/?replay=lyon-1hz>
 - Lille fictif (zone MEL, export Sensor Logger inventé des tests) :
   <https://niccou.github.io/studi-gml-edge-poc-vision/?replay=lille-fictif>
 
 **La trace réelle n'est jamais publiée.** Le site est construit par `.github/workflows/pages.yml` à
 chaque push sur `main`, avec `scripts/pages-site.sh` : seuls les fichiers suivis par Git de `viewer/`
-et `assets/charte/` sont copiés, plus les deux rejeux ci-dessus ; la publication échoue si un autre
+et `assets/charte/` sont copiés, plus les trois rejeux ci-dessus ; la publication échoue si un autre
 fichier, ou une copie d'un fichier de `data-perso/`, se retrouve dans le site.
 
 Sans paramètre `?replay=`, la page charge le `replay.json` local écrit par l'exporteur, sinon Lyon.
+Un seul camion par carte : pour comparer Lyon et Lyon à 1 Hz, on joue les deux rejeux l'un après
+l'autre.
 
 ## Prérequis
 
@@ -46,6 +50,10 @@ Depuis la racine du dépôt :
 dotnet run --project src/GmlEdge.Replay -- \
   --zone data/lyon/lyon_polygon.json --gps data/lyon/truck_gps.json \
   --accelerometer data/lyon/accelerometer_data.csv
+
+# Même chemin à 1 Hz (trace simulée, 582 points, sans accéléromètre) : à lire en x20 (touche 3)
+dotnet run --project src/GmlEdge.Replay -- \
+  --zone data/lyon/lyon_polygon.json --gps data/lyon-simule/truck_gps_1hz_simule.json
 
 # Zone MEL et trace Douai → Lille (trace personnelle, voir plus bas)
 dotnet run --project src/GmlEdge.Replay -- \
@@ -109,6 +117,10 @@ Aucune souris n'est nécessaire ; le coin bas droit reste vide pour la webcam.
 
 - `data/lyon/` : jeu de l'énoncé (zone, trace de 5 points, accéléromètre). Point 3 en approche à
   environ 450 m du bord, point 4 dans la zone.
+- `data/lyon-simule/truck_gps_1hz_simule.json` : trace **simulée**, générée par interpolation des
+  5 points de l'énoncé ; ce ne sont pas des données réelles. Un point par seconde (582 points),
+  90 km/h puis 50 km/h. Le moteur donne le niveau 1 à 1 992 m du bord, le niveau 2 à 491 m et
+  l'entrée 8 m après le bord, contre 2 281 m après le bord avec les 5 points de l'énoncé (point 4).
 - `data/lille/zfe-lille.json` : contour de l'EPCI (établissement public de coopération
   intercommunale) Métropole européenne de Lille (95 communes), téléchargé sur geo.api.gouv.fr
   (<https://geo.api.gouv.fr/epcis/200093201?format=geojson&geometry=contour>), données sous
@@ -147,7 +159,7 @@ scripts/engine-checksum.sh --check
 ## Tests
 
 ```bash
-dotnet test GmlEdge.Replay.slnx          # exporteur, dont la référence Lyon et chaque cas d'erreur
+dotnet test GmlEdge.Replay.slnx          # exporteur, dont les références Lyon et Lyon 1 Hz, et chaque cas d'erreur
 node --test viewer/tests/*.test.mjs      # logique et messages de la page
 ```
 

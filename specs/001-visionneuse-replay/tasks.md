@@ -184,6 +184,12 @@ français, code et commits en anglais.
 - [X] T057 Ajouter à `viewer/tests/page-layout.test.mjs` les contrôles de `viewer/css/hud.css` : mentions en `#a0a0a0`, contraste ≥ 7:1 sur `#121417`, taille ≥ 1 rem, plus petites que la vitesse et le badge et plus pâles que la vitesse ; aucune `font-size` du HUD sous 1 rem (l'unité « km/h » est dans le texte de la vitesse)
 - [X] T058 Passer `.mention` de `viewer/css/hud.css` en `#a0a0a0` et 1 rem ; mettre à jour FR-016b et `contracts/viewer-ui.md`
 
+## Phase 10: Rejeu Lyon simulé à 1 Hz (FR-020, décision de Nicolas du 2026-12-26)
+
+- [X] T059 [P] Ajouter `tests/GmlEdge.Replay.Tests/LyonSimulatedReferenceTests.cs` : niveaux 0 → 1 → 2 → 3 aux rangs 134, 204 et 243 (environ 1 992 m, 491 m, entrée 8 m après le bord), 582 points, 90 puis 50 km/h ; et dans `viewer/tests/replay-model.test.mjs`, `?replay=lyon-1hz` → `replays/lyon-1hz.json`
+- [X] T060 Ajouter `data/lyon-simule/README.md` (« Trace simulée… ce ne sont pas des données réelles ») ; `lyon-1hz` dans `PUBLISHED_REPLAYS` (`viewer/js/replay-model.js`), dans `scripts/pages-site.sh` et dans la validation de `ci.yml` et `pages.yml`
+- [X] T061 Compléter `README.md` : commande du rejeu 1 Hz (zone `data/lyon/lyon_polygon.json`), conseil « en x20 », lien `?replay=lyon-1hz`, un seul camion par carte
+
 ---
 
 ## Dependencies & Execution Order

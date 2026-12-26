@@ -266,6 +266,7 @@ test('?replay=lyon and ?replay=lille-fictif load the published demo replays', ()
   assert.deepEqual(model.replaySources('?replay=lyon'), { urls: ['replays/lyon.json'] });
   assert.deepEqual(model.replaySources('?replay=lille-fictif'), { urls: ['replays/lille-fictif.json'] });
   assert.deepEqual(model.replaySources('?x=1&replay=lyon'), { urls: ['replays/lyon.json'] });
+  assert.deepEqual(model.replaySources('?replay=lyon-1hz'), { urls: ['replays/lyon-1hz.json'] });
 });
 
 test('without the parameter the page tries the local replay.json, then Lyon', () => {
@@ -276,7 +277,7 @@ test('without the parameter the page tries the local replay.json, then Lyon', ()
 test('an unknown replay name gives a message listing the allowed values', () => {
   assert.deepEqual(model.replaySources('?replay=douai'), {
     error: {
-      text: 'Rejeu inconnu : « douai » (valeurs admises : lyon, lille-fictif).',
+      text: 'Rejeu inconnu : « douai » (valeurs admises : lyon, lyon-1hz, lille-fictif).',
       command: null,
     },
   });

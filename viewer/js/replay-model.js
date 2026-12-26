@@ -382,10 +382,14 @@ export function validateReplay(text) {
   return { replay };
 }
 
-// --- Replay choice (FR-020): GitHub Pages serves two demo replays, the local server replay.json -----
+// --- Replay choice (FR-020): GitHub Pages serves the demo replays, the local server replay.json -------
 
-/** Demo replays published with the page, by their ?replay= name. */
-export const PUBLISHED_REPLAYS = { lyon: 'replays/lyon.json', 'lille-fictif': 'replays/lille-fictif.json' };
+/** Demo replays published with the page, by their ?replay= name (lyon-1hz: simulated 1 Hz trace). */
+export const PUBLISHED_REPLAYS = {
+  lyon: 'replays/lyon.json',
+  'lyon-1hz': 'replays/lyon-1hz.json',
+  'lille-fictif': 'replays/lille-fictif.json',
+};
 
 /**
  * Files to try, in order, for the query string of the page: ?replay=<name> gives that demo replay;

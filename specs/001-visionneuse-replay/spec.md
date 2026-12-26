@@ -311,6 +311,11 @@ cas limites et lire le message obtenu.
   comme avant. La publication DOIT échouer si un fichier de `data-perso/` (ou le `replay.json` local)
   se retrouve dans le site publié : la trace réelle n'est jamais publiée. Pages est activé par Nicolas
   (source « GitHub Actions »).
+  Ajout du 2026-12-26 (décision de Nicolas) : un troisième rejeu, Lyon à 1 Hz (`?replay=lyon-1hz`),
+  construit depuis la trace **simulée** `data/lyon-simule/` (interpolation des 5 points de l'énoncé,
+  pas des données réelles) avec la zone de Lyon. Il montre qu'à 1 Hz le moteur détecte l'entrée à la
+  frontière (niveau 1 au rang 134, niveau 2 au rang 204, entrée au rang 243, 8 m après le bord). Un
+  seul camion par carte : les rejeux se jouent l'un après l'autre.
 
 ### Key Entities
 

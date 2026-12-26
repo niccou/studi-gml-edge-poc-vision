@@ -249,3 +249,19 @@ principe X de la constitution. Une entrée par échange significatif.
   CORRECTIF, mais la règle de versionnement de la constitution réserve le CORRECTIF aux
   formulations sans effet sur les règles : une couleur et une taille imposées sont une règle
   étendue, donc MINEUR.
+
+## 2026-12-26 — Rejeu Lyon simulé à 1 Hz (FR-020, T059 à T061)
+
+- **Tâche** : ajouter et publier la trace Lyon simulée à 1 Hz fournie par Nicolas.
+- **Outil et version** : Claude Code, modèle Claude Opus 5.5 (`claude-opus-5-5`).
+- **Demande** : `data/lyon-simule/` (trace simulée par Claude, 582 points, 90 puis 50 km/h) avec un
+  README « Trace simulée… ce ne sont pas des données réelles » ; test de référence (niveaux
+  0 → 1 → 2 → 3 aux rangs 134, 204, 243) ; commande et conseil « en x20 » dans le README ; publication
+  `?replay=lyon-1hz` ; pas de second camion ; signaler un ralentissement avant d'optimiser.
+- **Résultat** : rangs et distances confirmés par le moteur (1 992 m, 491 m, entrée à 7,6 m ; avec
+  les 5 points de l'énoncé, entrée détectée 2 281 m après le bord) ; test de référence C#, test
+  `replaySources`, site Pages à 3 rejeux (garde-fou et auto-test verts). Aucun ralentissement
+  mesuré dans la logique de la page (environ 0,02 ms par image en x20) ; le dessin des 582 ronds
+  par Leaflet n'a pas pu être mesuré sans navigateur, rien n'a été optimisé.
+- **Point signalé à Nicolas** : le fichier livré s'appelle `truck_gps_1hz_simule.json` (et non
+  `truck_gps_1hz.json`) ; le nom livré a été gardé.
