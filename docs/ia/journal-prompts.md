@@ -185,3 +185,15 @@ principe X de la constitution. Une entrée par échange significatif.
   `app.js` ; CI : les fichiers écrits par l'exporteur (Lyon, Lille fictif) passent la validation de
   la page. 78 tests exporteur, 48 tests page.
 - **Décision de Nicolas** : aucune nouvelle ; D9 toujours en attente.
+
+## 2026-12-26 — D9 tranchée : marque de freinage ; en-tête du convertisseur
+
+- **Tâche** : appliquer D9 dans la PR étape 3 (T039) et corriger l'en-tête du convertisseur.
+- **Outil et version** : Claude Code, modèle Claude Opus 5.5 (`claude-opus-5-5`).
+- **Demande** : D9 = A, anneau `#16352a` de 9 px autour du rond du point, effacé par R ; dans
+  `scripts/convertir-sensorlogger.cs`, « à garder hors du dépôt » devient « les fichiers produits
+  restent dans data-perso/, jamais commités » (ce sont les données qu'il faut garder hors du dépôt).
+- **Résultat** : anneaux dessinés depuis `brakingMarks` (déjà testé), ajoutés au point atteint,
+  retirés sur R ; contrôle statique dans `page-layout.test.mjs` ; contrat `viewer-ui.md` complété ;
+  changements reportés sur les branches des étapes 4 et 5.
+- **Décision de Nicolas** : D9 = A (ci-dessus).

@@ -157,7 +157,7 @@ pour les points pas encore atteints ; chaque point atteint prend la couleur du b
 (vert, orange, rouge) et la garde. R remet tous les ronds en gris. Gris retenu par l'agent : `#6f6f6f`
 (« discret » du thème nuit, déjà dans la constitution).
 
-## D9 — ⏳ en attente — Aspect de la marque de freinage sur la carte (FR-012, suite de D8)
+## D9 — ✅ tranché — Aspect de la marque de freinage sur la carte (FR-012, suite de D8)
 
 **Constat** : FR-012 exige une marque sur la carte à chaque point auquel un freinage est rattaché,
 gardée jusqu'à R, sans en fixer l'aspect. Depuis D8, chaque point porte déjà un rond de 4 px qui prend
@@ -173,4 +173,5 @@ dessin attend.
 
 **Conseil de l'agent** : A (lisible, ne touche pas aux couleurs de D8, aucune animation).
 
-**Décision de Nicolas** : à venir. Rien n'est dessiné d'ici là (principe I).
+**Décision de Nicolas (2026-12-26)** : A. Anneau `#16352a` de 9 px autour du rond du point, effacé
+par R.
