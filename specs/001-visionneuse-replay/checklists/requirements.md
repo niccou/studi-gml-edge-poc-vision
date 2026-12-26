@@ -13,7 +13,7 @@
 
 ## Requirement Completeness
 
-- [ ] No [NEEDS CLARIFICATION] markers remain
+- [x] No [NEEDS CLARIFICATION] markers remain
 - [x] Requirements are testable and unambiguous
 - [x] Success criteria are measurable
 - [x] Success criteria are technology-agnostic (no implementation details)
@@ -31,12 +31,17 @@
 
 ## Notes
 
+- Spec réécrite de zéro le 2026-12-26 à la demande de Nicolas, alignée sur la constitution 2.0.0
+  (moteur figé dans `engine/`, données dans `data/lyon/` et `data/lille/`, charte et thème nuit du
+  principe XII).
 - Itération 1 : 3 marqueurs [NEEDS CLARIFICATION] restent (FR-009 mouvement du marqueur, FR-010 texte
   d'approche, FR-010b rendu du niveau d'alerte). Ce sont des décisions d'affichage réservées à Nicolas
   (constitution, principe I).
+- Itération 2 : les 3 marqueurs sont levés par Nicolas (Q1 A, Q2 A, Q3 A, section Clarifications).
+  Ajouts demandés : FR-010c (mentions fixes, aucun score en roulage), FR-016 et FR-016b (couleurs de
+  la charte Forêt et du thème nuit), SC-008. Les codes couleur et les textes affichés sont des
+  exigences d'affichage fixées par Nicolas, pas une conception.
 - Noms techniques conservés volontairement : `GmlEdge.Core`, `replay.json`, OpenStreetMap,
-  `data-perso/`, Git et CI. Ils sont imposés par la demande ou par la constitution (principes II, IV,
-  VIII) et décrivent des contraintes, pas une conception. Leaflet, .NET 10 et HTML, cités dans la
+  `data-perso/`, Git et CI. Ils sont imposés par la demande ou par la constitution (principes II, III,
+  IV) et décrivent des contraintes, pas une conception. Leaflet, .NET 10 et HTML, cités dans la
   demande, sont laissés au plan.
-- Dépendances à fournir par Nicolas avant la réalisation : couleurs de la charte GML style Forêt,
-  données Lyon de l'énoncé, zone MEL.
