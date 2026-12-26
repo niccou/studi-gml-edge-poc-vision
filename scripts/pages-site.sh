@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Builds the GitHub Pages site of the viewer (FR-020) and checks that no personal data is in it.
 #   scripts/pages-site.sh build <folder>   demo replays + files tracked by Git, then check
-#   scripts/pages-site.sh check <folder>   guard only (also used by the CI to test the guard itself)
+#   scripts/pages-site.sh check <folder>   guard only
+#   scripts/pages-site.sh selftest <folder> on a built site: the guard must refuse a planted file
 # The real trace is never published: only data/lyon/ and the fictive Sensor Logger export of the tests.
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -66,7 +67,34 @@ build() {
   check "$site"
 }
 
+# Plants an extra file, then a copy of a site file in data-perso/: the guard must fail both times.
+selftest() {
+  local site=$1 planted
+  planted=$(mktemp -d)
+  cp -r "$site/." "$planted"
+  echo '[]' > "$planted/trace.json"
+  if (check "$planted") 2>/dev/null; then
+    echo "ERREUR : garde-fou : fichier en trop non refusé" >&2
+    exit 1
+  fi
+  rm -r "$planted"
+  local had_folder=0 copy
+  [[ -d data-perso ]] && had_folder=1
+  mkdir -p data-perso
+  copy=$(mktemp data-perso/selftest-XXXXXX.json)
+  cp "$site/replays/lyon.json" "$copy"
+  local refused=0
+  (check "$site" 2>/dev/null) || refused=1
+  rm "$copy"
+  (( had_folder )) || rmdir data-perso
+  if (( ! refused )); then
+    echo "ERREUR : garde-fou : copie de data-perso/ non refusée" >&2
+    exit 1
+  fi
+  echo "Garde-fou : fichier planté et copie de data-perso/ refusés"
+}
+
 case "${1:-}" in
-  build | check) [[ $# -eq 2 ]] || { echo "Usage : $0 build|check <dossier>" >&2; exit 2; }; "$1" "$2" ;;
-  *) echo "Usage : $0 build|check <dossier>" >&2; exit 2 ;;
+  build | check | selftest) [[ $# -eq 2 ]] || { echo "Usage : $0 build|check|selftest <dossier>" >&2; exit 2; }; "$1" "$2" ;;
+  *) echo "Usage : $0 build|check|selftest <dossier>" >&2; exit 2 ;;
 esac

@@ -223,7 +223,8 @@ principe X de la constitution. Une entrée par échange significatif.
   réelle n'est jamais publiée » ; Pages activé seulement avec l'accord de Nicolas.
 - **Résultat** : FR-020 et phase 8 ajoutées à la spec et aux tâches ; tests d'abord pour
   `replaySources` et les chemins relatifs ; `scripts/pages-site.sh` (copie des seuls fichiers suivis
-  par Git, liste attendue, empreintes comparées à `data-perso/`) et son auto-test dans le workflow ;
+  par Git, liste attendue, empreintes comparées à `data-perso/`) et son auto-test (`selftest`),
+  lancés aussi par la CI des PR (job `pages-site`) ;
   vérifié en local : un fichier planté et une copie dans `data-perso/` font échouer le garde-fou.
 - **Décision de Nicolas** : Pages activé par Nicolas lui-même (source « GitHub Actions ») pendant le
   travail ; l'agent a donc retiré la condition `PAGES_ENABLED` prévue, le déploiement suit chaque push
