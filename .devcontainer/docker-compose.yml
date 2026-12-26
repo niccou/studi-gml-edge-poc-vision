@@ -1,0 +1,18 @@
+name: studi-gml-edge-poc-vision
+
+services:
+  app:
+    image: mcr.microsoft.com/devcontainers/dotnet:2-10.0-noble # SDK 10 GA (research.md R1), pas la RC
+    volumes:
+      - ..:/workspaces/studi-gml-edge-poc-vision:cached
+      - nuget-cache:/root/.nuget/packages
+      - claude-config:/root/.claude
+    command: sleep infinity
+    init: true
+    env_file:
+      - path: ../.env # secrets (mots de passe), non versionné
+        required: false
+
+volumes:
+  nuget-cache:
+  claude-config:
