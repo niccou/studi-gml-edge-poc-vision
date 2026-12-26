@@ -1,6 +1,6 @@
 name: Pages
 
-# Publishes the viewer with the demo replays Lyon and Lille (fictive) on GitHub Pages (FR-020).
+# Publishes the viewer with the demo replays Lyon, Lyon 1 Hz (simulated) and Lille (fictive) on GitHub Pages (FR-020).
 # The real trace is never published: scripts/pages-site.sh copies only files tracked by Git and fails
 # if anything from data-perso/ (or a local replay.json) ends up in the site.
 on:
@@ -36,7 +36,7 @@ jobs:
       - name: Build the site and run the guard
         run: scripts/pages-site.sh build "$RUNNER_TEMP/site"
       - name: Demo replays pass the page validation
-        run: node viewer/tests/validate-file.mjs "$RUNNER_TEMP/site/replays/lyon.json" "$RUNNER_TEMP/site/replays/lille-fictif.json"
+        run: node viewer/tests/validate-file.mjs "$RUNNER_TEMP/site/replays/lyon.json" "$RUNNER_TEMP/site/replays/lyon-1hz.json" "$RUNNER_TEMP/site/replays/lille-fictif.json"
       - name: The guard itself refuses a planted personal file
         run: scripts/pages-site.sh selftest "$RUNNER_TEMP/site"
       - uses: actions/upload-pages-artifact@v4

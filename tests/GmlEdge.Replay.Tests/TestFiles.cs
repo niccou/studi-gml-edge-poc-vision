@@ -17,4 +17,7 @@ internal static class TestFiles
 
         return CommandLine.Parse(arguments);
     }
+
+    public static ExporterOptions LyonSimulated() => CommandLine.Parse(
+        ["--zone", Data("lyon/lyon_polygon.json"), "--gps", Data("lyon-simule/truck_gps_1hz_simule.json"), "--no-open"]);
 }
