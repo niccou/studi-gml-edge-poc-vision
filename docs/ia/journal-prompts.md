@@ -60,3 +60,20 @@ principe X de la constitution. Une entrée par échange significatif.
   (2 contrôles), testés en réussite et en échec.
 - **Décision de Nicolas** : réponses Q1 A, Q2 A, Q3 A ; les deux cas limites ajoutés par l'agent
   sont acceptés ; commit en 2 lots et push demandés, sans fusion.
+
+## 2026-12-26 — Plan de la visionneuse et décisions D1 à D6
+
+- **Tâche** : produire le plan (`specs/001-visionneuse-replay/plan.md`, `research.md`,
+  `data-model.md`, `contracts/`, `quickstart.md`) et noter les choix ouverts dans
+  `docs/decisions-en-attente.md`.
+- **Outil et version** : Claude Code, modèle Claude Opus 5.5 (`claude-opus-5-5`),
+  commande Spec Kit `/speckit-plan`.
+- **Demande** : plan de la spec 001 à partir du moteur figé `engine/GmlEdge.Core`.
+- **Résultat** : lecture du moteur et essai sur les données (Lyon : point 3 en approche à 451 m,
+  point 4 dans la zone ; zone MEL lue entière, 2 832 sommets). Le moteur n'a ni niveau d'alerte, ni
+  vitesse, ni lien freinage → point : 6 décisions décrites (D1 à D6) avec options, coût, risque et
+  effet sur la vidéo. Spec mise à jour (FR-003 à FR-003d, FR-005, FR-010, FR-012, FR-018).
+- **Décision de Nicolas** : D1 B avec 2 000 m et 500 m ; D2 A ; D3 A ; D4 A (`localhost:8080`) ;
+  D5 A ; D6 A pour l'unité, conversion par son script C# copié dans
+  `scripts/convertir-sensorlogger.cs` (ajout du seul champ `speed`) ; badge qui suit le niveau et
+  format des distances validés ; commit et push demandés, puis `/speckit-tasks`.

@@ -1,0 +1,116 @@
+# Décisions en attente
+
+Choix non tranchés relevés par les agents (constitution, principe I). Chaque point décrit 2 ou 3
+options avec leur coût, leur risque et leur effet sur la vidéo. Le point concerné reste bloqué jusqu'à
+la décision de Nicolas ; le reste du lot avance.
+
+Contexte commun : lecture du moteur `engine/GmlEdge.Core` (tag `v1.0-remise`) pendant
+`/speckit-plan` de `specs/001-visionneuse-replay`, le 2026-12-26. Détails dans
+`specs/001-visionneuse-replay/research.md`.
+
+## D1 — ✅ tranché — Niveau d'alerte 0 à 3 (FR-002, FR-010b)
+
+**Constat** : le moteur ne calcule aucun niveau d'alerte. Il donne un état (`Far`, `Approaching`,
+`Inside`), un événement (`Approach`, `Entry`, `Exit`) et une distance au bord. La distance d'approche
+est un paramètre choisi par l'appelant (500 m par défaut dans la CLI, interface en ligne de commande,
+du POC).
+
+| Option | Description | Coût | Risque | Effet sur la vidéo |
+|--------|-------------|------|--------|--------------------|
+| A | Traduction directe de l'état : `Far` → 0, `Approaching` → 2, `Inside` → 3 ; le niveau 1 n'apparaît jamais | Très faible | Aucun écart avec le moteur | 3 des 4 rendus de la Figure 3 ; Lyon : point 3 en niveau 2, point 4 en niveau 3 |
+| B | Deux suivis du moteur avec deux distances d'approche : 1 000 m → niveau 1, 500 m → niveau 2 ; `Inside` → 3 ; sinon 0 | Faible (un second `ZoneMonitor`) | La distance de 1 000 m est un nouveau réglage à justifier | Les 4 rendus apparaissent sur Douai → Lille ; Lyon inchangé (point 2 à 2 712 m reste en niveau 0) |
+| C | Ajouter le niveau d'alerte au moteur dans le POC, puis recopier `engine/` (principe III) | Élevé (nouvelle version du POC, tests, release) | Hors budget d'une demi-journée (principe XI) | Identique à A ou B |
+
+**Conseil de l'agent** : B si les 4 rendus doivent apparaître dans la vidéo ; sinon A, plus simple.
+
+**Décision de Nicolas (2026-12-26)** : B, avec 2 000 m pour le niveau 1 (Figure 3 de la copie :
+« ZFE 2,0 km ») et 500 m pour le niveau 2. Ce sont deux appels au moteur avec son paramètre de distance
+d'approche, pas une règle recodée ; les deux seuils sont des paramètres de l'exporteur, écrits dans
+`replay.json` et dans le README.
+
+## D2 — ✅ tranché — Vitesse affichée dans le HUD (FR-002, FR-010)
+
+**Constat** : le moteur ne lit ni ne calcule aucune vitesse. La trace Lyon n'a pas de champ vitesse ;
+la calculer donnerait environ 930 km/h entre les points 1 et 2 (2,6 km en 10 s) : les données de
+l'énoncé ne sont pas réalistes sur ce point.
+
+| Option | Description | Coût | Risque | Effet sur la vidéo |
+|--------|-------------|------|--------|--------------------|
+| A | Lire un champ `speed` (km/h) facultatif dans la trace ; s'il manque, le HUD affiche « — km/h » | Faible | Aucun calcul hors moteur | Lyon : « — km/h » ; Douai → Lille : vitesse réelle si le téléphone l'enregistre |
+| B | Calculer la vitesse dans l'exporteur (distance Haversine du moteur ÷ écart de temps) | Faible | Règle de calcul hors moteur (principe II discutable) ; valeurs absurdes sur Lyon | Lyon : ~930 km/h à l'écran, à éviter devant le jury |
+| C | Retirer la vitesse du HUD | Très faible | Écart avec FR-010 et la figure de la copie | HUD sans vitesse |
+
+**Conseil de l'agent** : A.
+
+**Décision de Nicolas (2026-12-26)** : A. Le champ vitesse facultatif sera rempli pour la trace
+Lille (Sensor Logger fournit la vitesse GPS) ; pour Lyon, « — km/h » (données de l'énoncé fictives,
+d'où les 930 km/h).
+
+## D3 — ✅ tranché — Placer un freinage violent sur un point GPS (FR-002, FR-012)
+
+**Constat** : le moteur date chaque freinage en temps Unix (Lyon : 2023-03-15T11:33:25Z) mais ne le
+relie à aucun point GPS. La trace Lyon n'a que des heures sans date (« 08:00:20 ») : les deux horloges
+ne peuvent pas être rapprochées.
+
+| Option | Description | Coût | Risque | Effet sur la vidéo |
+|--------|-------------|------|--------|--------------------|
+| A | Rattacher le freinage au point GPS le plus proche dans le temps quand la trace a des horodatages date + heure complets ; sinon le freinage figure dans le journal et le résumé, sans marque sur la carte | Faible | Aucun lieu inventé | Lyon : freinage au journal seulement ; Douai → Lille : marque sur la carte |
+| B | Recaler l'accéléromètre sur le début de la trace (première mesure = premier point) | Faible | Lieu du freinage inventé ; faux sur un vrai trajet | Lyon : marque sur la carte, mais à un endroit arbitraire |
+| C | Ne jamais marquer les freinages sur la carte | Très faible | Écart avec FR-012 | Freinages au journal seulement |
+
+**Conseil de l'agent** : A.
+
+**Décision de Nicolas (2026-12-26)** : A.
+
+## D4 — ✅ tranché — Ouverture de la page et chargement de `replay.json` (FR-008, FR-018)
+
+**Constat** : une page ouverte depuis le disque (`file://`) ne peut pas lire `replay.json` avec les
+navigateurs actuels, et la politique d'usage des tuiles OpenStreetMap demande un en-tête `Referer`
+valide, absent en `file://`. De plus, le conteneur de développement tourne sur un serveur distant :
+le navigateur est sur le poste de Nicolas.
+
+| Option | Description | Coût | Risque | Effet sur la vidéo |
+|--------|-------------|------|--------|--------------------|
+| A | L'exporteur sert la page et `replay.json` sur `http://localhost:<port>` (serveur HTTP de la bibliothèque standard .NET, sans dépendance) et affiche l'adresse ; il ouvre le navigateur s'il en trouve un | Faible | Port à transférer depuis le conteneur (VS Code le fait) | Tuiles OSM servies normalement |
+| B | L'exporteur écrit aussi `replay.js` (`window.REPLAY = …`) et la page s'ouvre en `file://` | Très faible | Tuiles OSM refusées ou bloquées faute de `Referer` | Risque de carte vide pendant l'enregistrement |
+| C | Serveur externe (`python -m http.server`, `npx serve`) | Très faible | Dépendance de plus, deuxième commande (principe VII) | Identique à A |
+
+**Conseil de l'agent** : A.
+
+**Décision de Nicolas (2026-12-26)** : A (`http://localhost:8080`).
+
+## D5 — ✅ tranché — Zone à plusieurs polygones (V4, FR-005)
+
+**Constat** : le moteur n'accepte qu'un seul polygone, sous forme de liste `{ "lat", "lon" }`.
+Le fichier fourni `data/lille/zfe-lille.json` est déjà un seul contour fermé de 2 832 sommets, que le
+moteur lit sans erreur.
+
+| Option | Description | Coût | Risque | Effet sur la vidéo |
+|--------|-------------|------|--------|--------------------|
+| A | Aucun code de choix du plus grand morceau : l'exporteur lit le format du moteur ; le README indique que la zone MEL fournie est un contour unique et d'où il vient | Nul | Une autre zone à plusieurs morceaux devra être préparée à la main | Aucun |
+| B | L'exporteur lit aussi un GeoJSON `MultiPolygon`, garde le plus grand morceau et le signale (FR-005 tel quel) | Moyen (lecture GeoJSON, calcul d'aire, tests) | Code hors besoin actuel (principe XI) | Aucun avec les données fournies |
+
+**Conseil de l'agent** : A, avec FR-005 ajusté en conséquence.
+
+**Décision de Nicolas (2026-12-26)** : A ; FR-005 mis à jour.
+
+## D6 — ✅ tranché — Unité de la vitesse et format de la trace Lille (suite de D2)
+
+**Constat** : l'exporteur lit la trace au format du moteur (`[{ "timestamp", "lat", "lon" }, …]`).
+Sensor Logger exporte dans son propre format (colonnes nommées autrement, temps en nanosecondes) et
+donne la vitesse GPS en m/s. Il reste à fixer l'unité du champ vitesse et qui convertit l'export.
+
+| Option | Description | Coût | Risque | Effet sur la vidéo |
+|--------|-------------|------|--------|--------------------|
+| A | Champ `speed` en m/s (unité du GPS et de Sensor Logger), affiché en km/h par l'exporteur (× 3,6) ; conversion de l'export Sensor Logger au format du moteur faite une fois par Nicolas, avec une commande `jq` donnée dans le README, résultat dans `data-perso/` | Faible | Une étape manuelle avant l'enregistrement, hors de la commande unique | Aucun |
+| B | Champ `speedKmh` en km/h ; même conversion manuelle, qui fait aussi le × 3,6 | Faible | Même étape manuelle | Aucun |
+| C | L'exporteur lit directement l'export Sensor Logger (nouvelle entrée) | Moyen (format à lire et à tester) | Code hors besoin minimal (principe XI) | Aucun ; une étape de moins |
+
+**Conseil de l'agent** : A.
+
+**Décision de Nicolas (2026-12-26)** : A pour l'unité : champ `speed` en m/s, affiché en km/h par
+l'exporteur (× 3,6). Pas de `jq` : la conversion existe déjà en C# (`convertir.cs`, hors dépôt, qui
+produit `gps.json` au format du moteur). Nicolas le copie dans `scripts/convertir-sensorlogger.cs` ;
+seul ajout : le champ `speed` (m/s, tel que fourni par Sensor Logger). Sortie toujours dans
+`data-perso/`. Commande documentée dans le README. Le badge qui suit le niveau d'alerte et le format
+des distances (« 450 m » sous 1 000 m, « 2,0 km » au-delà) sont aussi validés.
