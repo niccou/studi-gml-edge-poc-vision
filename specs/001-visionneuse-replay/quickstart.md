@@ -16,7 +16,7 @@ Scénarios à dérouler pour prouver que la fonctionnalité marche de bout en bo
 scripts/engine-checksum.sh --check     # OK : engine/GmlEdge.Core inchangé
 git ls-files -- data-perso             # aucune ligne
 dotnet test GmlEdge.Replay.slnx        # tous les tests passent, dont la référence Lyon
-node --test viewer/tests/              # tous les tests de la page passent
+node --test viewer/tests/*.test.mjs    # tous les tests de la page passent
 ```
 
 ## 2. Scénario Lyon (User Story 1, SC-001, SC-002)
@@ -50,11 +50,11 @@ aucun élément, attribution ni bouton de zoom.
 
 ```bash
 dotnet run --project src/GmlEdge.Replay -- \
-  --zone data/lille/zfe-lille.json --gps data-perso/douai-lille.json \
-  [--accelerometer data-perso/douai-lille.csv]
+  --zone data/lille/zfe-lille.json --gps data-perso/douai-lille/gps.json \
+  [--accelerometer data-perso/douai-lille/accel.csv]
 ```
 
-La trace `data-perso/douai-lille.json` est préparée au préalable depuis l'export Sensor Logger avec
+La trace `data-perso/douai-lille/gps.json` est préparée au préalable depuis l'export Sensor Logger avec
 `scripts/convertir-sensorlogger.cs` (commande dans le README) ; elle contient `speed` en m/s et des
 heures ISO 8601 avec fuseau (D7).
 
