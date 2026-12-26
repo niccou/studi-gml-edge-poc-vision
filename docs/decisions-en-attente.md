@@ -156,3 +156,21 @@ en continu. Proposition de Nicolas (2026-12-26, revue de la PR étape 2).
 pour les points pas encore atteints ; chaque point atteint prend la couleur du badge de son niveau
 (vert, orange, rouge) et la garde. R remet tous les ronds en gris. Gris retenu par l'agent : `#6f6f6f`
 (« discret » du thème nuit, déjà dans la constitution).
+
+## D9 — ⏳ en attente — Aspect de la marque de freinage sur la carte (FR-012, suite de D8)
+
+**Constat** : FR-012 exige une marque sur la carte à chaque point auquel un freinage est rattaché,
+gardée jusqu'à R, sans en fixer l'aspect. Depuis D8, chaque point porte déjà un rond de 4 px qui prend
+la couleur de son niveau (vert, orange, rouge) : une marque rouge se confondrait avec les ronds
+rouges dans la ZFE. La logique (quels points, quand) est faite et testée (`brakingMarks`) ; seul le
+dessin attend.
+
+| Option | Description | Coût | Risque | Effet sur la vidéo |
+|--------|-------------|------|--------|--------------------|
+| A | Anneau sombre `#16352a` (encre de la charte), rayon 9 px, sans remplissage, autour du rond du point | Très faible (`L.circleMarker`) | Discret sur fond de carte chargé | Distinct des ronds par la forme, pas par la couleur |
+| B | Petit triangle d'avertissement avec « ! » (`divIcon` SVG), blanc bordé `#16352a`, posé au-dessus du point | Faible | Peut gêner le marqueur camion qui passe au même endroit | Lisible même zoomé loin |
+| C | Rond du point agrandi (rayon 7 px) et bordé `#16352a`, couleur de niveau gardée | Très faible | Moins explicite qu'un pictogramme | Garde le lien couleur/niveau de D8 |
+
+**Conseil de l'agent** : A (lisible, ne touche pas aux couleurs de D8, aucune animation).
+
+**Décision de Nicolas** : à venir. Rien n'est dessiné d'ici là (principe I).
