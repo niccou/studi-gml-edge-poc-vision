@@ -169,6 +169,18 @@ français, code et commits en anglais.
 
 ---
 
+## Phase 8: Publication GitHub Pages (FR-020, décision de Nicolas du 2026-12-26)
+
+**Goal**: site statique avec les rejeux Lyon et Lille fictif ; aucune donnée de `data-perso/` publiée
+
+- [X] T052 [P] Ajouter à `viewer/tests/replay-model.test.mjs` les tests de `replaySources(search)` : `?replay=lyon` → `replays/lyon.json` ; `?replay=lille-fictif` → `replays/lille-fictif.json` ; sans paramètre → `replay.json` puis `replays/lyon.json` ; valeur inconnue → message qui liste les valeurs admises
+- [X] T053 Implémenter `replaySources` et le message de rejeu inconnu dans `viewer/js/replay-model.js` ; dans `viewer/js/app.js`, essayer les sources dans l'ordre (la suivante seulement si la précédente répond 404) ; chemins relatifs partout (`index.html` : logo `assets/charte/logo-gml.svg` ; `app.js` : `replay.json`) ; `viewer/replays/` ignoré par Git
+- [X] T054 Écrire `scripts/pages-site.sh <dossier>` : exporteur `--no-open` pour Lyon et Lille fictif vers `<dossier>/replays/`, copie des seuls fichiers suivis par Git de `viewer/` et `assets/charte/`, puis garde-fou : échec si un fichier du site n'est pas dans la liste attendue, si un fichier est identique à un fichier de `data-perso/`, ou si `git ls-files -- data-perso` n'est pas vide
+- [X] T055 Écrire `.github/workflows/pages.yml` (push sur `main`) : build et tests, `scripts/pages-site.sh`, `actions/upload-pages-artifact`, auto-test du garde-fou (fichier planté, copie dans `data-perso/`), puis `actions/deploy-pages` (Pages activé par Nicolas, source « GitHub Actions », le 2026-12-26)
+- [X] T056 Compléter `README.md` : lien GitHub Pages (`https://niccou.github.io/studi-gml-edge-poc-vision/`, `?replay=lyon`, `?replay=lille-fictif`), phrase « la trace réelle n'est jamais publiée », source de Pages « GitHub Actions »
+
+---
+
 ## Dependencies & Execution Order
 
 ### Phase Dependencies

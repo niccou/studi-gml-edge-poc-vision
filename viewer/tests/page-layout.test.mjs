@@ -42,3 +42,11 @@ test('braking marks are dark rings of 9 px drawn from brakingMarks, removed when
   assert.match(app, /syncBrakingRings\(map, rings, replay\.points, model\.brakingMarks\(replay\.points, state\)\)/);
   assert.match(app, /ring\.remove\(\)/);
 });
+
+test('every path of the page is relative, so it works under the GitHub Pages folder (FR-020)', () => {
+  for (const [, path] of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
+    assert.ok(!path.startsWith('/') && !/^[a-z]+:/i.test(path), path);
+  }
+  assert.ok(!/fetch\(\s*['"`]\//.test(app), 'fetch with an absolute path');
+  assert.match(app, /model\.replaySources\(window\.location\.search\)/);
+});

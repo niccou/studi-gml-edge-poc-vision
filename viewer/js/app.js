@@ -24,9 +24,12 @@ function showMessage(error) {
   box.replaceChildren();
   const title = document.createElement('p');
   title.textContent = error.text;
-  const command = document.createElement('code');
-  command.textContent = error.command;
-  box.append(title, command);
+  box.append(title);
+  if (error.command) {
+    const command = document.createElement('code');
+    command.textContent = error.command;
+    box.append(command);
+  }
   box.hidden = false;
 }
 
@@ -114,18 +117,28 @@ function syncBrakingRings(map, rings, points, marks) {
   }
 }
 
-// Fetches and checks /replay.json; returns { replay } or { error } with a message of replay-model.js.
+// Fetches and checks the replay chosen by ?replay= (FR-020); tries the next source only on a 404.
+// Returns { replay } or { error } with a message of replay-model.js.
 async function loadReplay() {
-  let response;
-  try {
-    response = await fetch('/replay.json', { cache: 'no-store' });
-  } catch {
-    return { error: model.loadErrorMessage(null) };
+  const { urls, error } = model.replaySources(window.location.search);
+  if (error) {
+    return { error };
   }
-  if (!response.ok) {
-    return { error: model.loadErrorMessage(response.status) };
+  for (const [index, url] of urls.entries()) {
+    let response;
+    try {
+      response = await fetch(url, { cache: 'no-store' });
+    } catch {
+      return { error: model.loadErrorMessage(null) };
+    }
+    if (response.ok) {
+      return model.validateReplay(await response.text());
+    }
+    if (response.status !== 404 || index === urls.length - 1) {
+      return { error: model.loadErrorMessage(response.status) };
+    }
   }
-  return model.validateReplay(await response.text());
+  return { error: model.loadErrorMessage(404) };
 }
 
 async function start() {

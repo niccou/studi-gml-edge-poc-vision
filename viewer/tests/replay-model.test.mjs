@@ -259,3 +259,25 @@ test('a braking on the first point is written to the journal when the replay sta
   const state = model.advance({ ...model.initialState(), playing: true }, brakingPoints(), 1);
   assert.deepEqual(state.journal, ['10:00:00 — Freinage violent']);
 });
+
+// --- T052: replay choice for GitHub Pages (FR-020) -------------------------
+
+test('?replay=lyon and ?replay=lille-fictif load the published demo replays', () => {
+  assert.deepEqual(model.replaySources('?replay=lyon'), { urls: ['replays/lyon.json'] });
+  assert.deepEqual(model.replaySources('?replay=lille-fictif'), { urls: ['replays/lille-fictif.json'] });
+  assert.deepEqual(model.replaySources('?x=1&replay=lyon'), { urls: ['replays/lyon.json'] });
+});
+
+test('without the parameter the page tries the local replay.json, then Lyon', () => {
+  assert.deepEqual(model.replaySources(''), { urls: ['replay.json', 'replays/lyon.json'] });
+  assert.deepEqual(model.replaySources('?replay='), { urls: ['replay.json', 'replays/lyon.json'] });
+});
+
+test('an unknown replay name gives a message listing the allowed values', () => {
+  assert.deepEqual(model.replaySources('?replay=douai'), {
+    error: {
+      text: 'Rejeu inconnu : « douai » (valeurs admises : lyon, lille-fictif).',
+      command: null,
+    },
+  });
+});

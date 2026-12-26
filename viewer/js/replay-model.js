@@ -381,3 +381,25 @@ export function validateReplay(text) {
   }
   return { replay };
 }
+
+// --- Replay choice (FR-020): GitHub Pages serves two demo replays, the local server replay.json -----
+
+/** Demo replays published with the page, by their ?replay= name. */
+export const PUBLISHED_REPLAYS = { lyon: 'replays/lyon.json', 'lille-fictif': 'replays/lille-fictif.json' };
+
+/**
+ * Files to try, in order, for the query string of the page: ?replay=<name> gives that demo replay;
+ * without it, the local replay.json, then Lyon (the next one only when the previous answers 404).
+ * Paths are relative, so the page works on localhost and under the GitHub Pages folder.
+ */
+export function replaySources(search) {
+  const name = new URLSearchParams(search).get('replay');
+  if (!name) {
+    return { urls: ['replay.json', PUBLISHED_REPLAYS.lyon] };
+  }
+  if (Object.hasOwn(PUBLISHED_REPLAYS, name)) {
+    return { urls: [PUBLISHED_REPLAYS[name]] };
+  }
+  const allowed = Object.keys(PUBLISHED_REPLAYS).join(', ');
+  return { error: { text: `Rejeu inconnu : « ${name} » (valeurs admises : ${allowed}).`, command: null } };
+}
