@@ -1,0 +1,38 @@
+/* Charte graphique GML (GreenMove Logistics) pour Reveal.js, 1280 x 720.
+   Commune aux vidéos des blocs 1, 2, 3 et GML-SHIELD. Changer une couleur ici change tout. */
+:root{--encre:#16352a;--sombre:#16352a;--fort:#16352a;--texte:#33443d;--doux:#5d6d66;--trait:#d5ded9;--fond:#ffffff;--carte:#ffffff;--vert:#1f7a4d;--orange:#d97706;--alerte:#8a4a00;--voile:#a9c4b7}
+html,body{background:var(--fond)}
+.reveal{font-family:"Segoe UI",system-ui,"Noto Sans",Arial,sans-serif;font-size:28px;line-height:1.4;color:var(--texte)}
+.reveal .slides{text-align:left}
+.reveal .slides>section{box-sizing:border-box;width:1280px;height:720px;padding:60px 76px}
+.reveal h1,.reveal h2,.reveal p,.reveal ul{margin:0}
+.reveal h1{font-size:84px;line-height:1.05;letter-spacing:-.02em;color:var(--encre);font-weight:700}
+.reveal h2{font-size:44px;line-height:1.18;letter-spacing:-.01em;color:var(--encre);font-weight:650;max-width:1080px;text-wrap:balance}
+.petit{font-size:21px;color:var(--doux)}
+.gros{font-size:76px;line-height:1;font-weight:700;color:var(--encre);letter-spacing:-.02em;white-space:nowrap}
+.rang{display:flex;gap:64px}
+.reveal .aha{background:var(--sombre)}
+.reveal .aha p{font-size:62px;line-height:1.2;font-weight:650;letter-spacing:-.01em;color:#fff;max-width:1040px}
+.reveal .aha p.gris{color:var(--voile)}
+.reveal .aha .geant{font-size:150px;line-height:1.05;letter-spacing:-.03em;white-space:nowrap}
+.milieu{display:flex!important;flex-direction:column;justify-content:center;gap:28px}
+.boite{border:2px solid var(--trait);border-radius:10px;padding:20px 26px;background:var(--carte)}
+.boite b{color:var(--encre)}
+.plein{background:var(--sombre);border-color:var(--sombre);color:#fff}.plein b{color:#fff}
+.afaire{display:inline-block;border:2px dashed var(--orange);border-radius:8px;padding:6px 16px;font-size:21px;color:var(--alerte)}
+.reveal table{border-collapse:collapse;width:100%;font-size:26px;font-variant-numeric:tabular-nums;margin:0}
+.reveal th,.reveal td{padding:12px 16px;border-bottom:1px solid var(--trait);text-align:right;white-space:nowrap}
+.reveal th:first-child,.reveal td:first-child{text-align:left;padding-left:0}
+.reveal th{font-size:21px;color:var(--doux);font-weight:600}
+.reveal tr.total td{font-weight:700;color:var(--encre);border-bottom:0;border-top:2px solid var(--encre)}
+svg text{font-family:inherit;fill:var(--texte)}
+/* Tableau chargé : plus serré */
+.reveal table.dense{font-size:22px}
+.reveal table.dense th,.reveal table.dense td{padding:7px 12px}
+.reveal table.dense th{font-size:19px}
+/* Code (blocs 2, 3 et GML-SHIELD) */
+.reveal pre{width:auto;margin:0;box-shadow:none}
+.reveal pre code{font-family:Consolas,"Cascadia Mono",monospace;font-size:21px;line-height:1.45;border-radius:10px;padding:24px 28px;background:#16352a;color:#eaf3ee;max-height:none}
+/* Logo en bas à gauche, posé une fois pour toutes les slides */
+.logo-gml{position:absolute;left:76px;bottom:22px;width:119px;height:30px;max-width:none;max-height:none;margin:0;z-index:20}
+.sur-sombre .logo-gml{display:none}

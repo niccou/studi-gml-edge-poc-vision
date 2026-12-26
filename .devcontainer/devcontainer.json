@@ -1,0 +1,40 @@
+{
+  "name": "studi-gml-edge-poc-vision",
+  "dockerComposeFile": "docker-compose.yml",
+  "service": "app",
+  "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}",
+  "shutdownAction": "stopCompose",
+  "features": {
+    "ghcr.io/devcontainers/features/github-cli:1": {},
+    "ghcr.io/devcontainers/features/node:2.1.2": { "version": "lts" },
+    "ghcr.io/anthropics/devcontainer-features/claude-code:1": {}
+  },
+  "customizations": {
+    "vscode": {
+      "settings": {
+        // zsh + Oh My Zsh sont déjà dans l'image Microsoft : on en fait le terminal par défaut.
+        "terminal.integrated.defaultProfile.linux": "zsh"
+      },
+      "extensions": [
+        "ms-dotnettools.csdevkit",
+        "ms-azuretools.vscode-docker",
+        "humao.rest-client",
+        "editorconfig.editorconfig",
+        "cweijan.vscode-database-client2",
+        "anthropic.claude-code"
+      ]
+    }
+  },
+  // Les ports passent par le tunnel SSH de VS Code : rien n'est exposé sur l'IP publique du VPS.
+  "forwardPorts": [5000],
+  "portsAttributes": {
+    "5000": { "label": "API orchestrateur" }
+  },
+   "containerEnv": {
+    // Connexion Claude Code et réglages conservés dans un volume (survit aux rebuilds).
+    "CLAUDE_CONFIG_DIR": "/root/.claude"
+  },
+  "postCreateCommand": "bash scripts/post-create.sh",
+  "remoteUser": "root"
+}
+

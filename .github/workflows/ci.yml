@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  engine-checksum:
+    name: Engine copy unchanged (principle III)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check engine/GmlEdge.Core checksum
+        run: scripts/engine-checksum.sh --check
+
+  no-personal-data:
+    name: No tracked file under data-perso/ (principle IV)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check that data-perso/ holds no tracked file
+        run: |
+          tracked="$(git ls-files -- data-perso)"
+          if [ -n "$tracked" ]; then
+            echo "ERROR: personal data is tracked by Git (constitution, principle IV):" >&2
+            echo "$tracked" >&2
+            exit 1
+          fi
+          echo "OK: no tracked file under data-perso/"
