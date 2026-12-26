@@ -300,6 +300,13 @@ cas limites et lire le message obtenu.
 - **FR-019** : Le jeu Lyon de l'énoncé (`data/lyon/`) et la zone MEL (`data/lille/zfe-lille.json`)
   DOIVENT pouvoir être rejoués ; la trace Douai → Lille, personnelle, DOIT rester dans `data-perso/`,
   ignoré par Git, et la CI DOIT échouer si un fichier y est suivi (constitution, principe IV).
+- **FR-020** (ajout du 2026-12-26, décision de Nicolas) : La visionneuse DOIT pouvoir être publiée sur
+  GitHub Pages avec deux rejeux de démonstration, Lyon (`data/lyon/`) et Lille fictif (export Sensor
+  Logger fictif des tests), choisis par `?replay=lyon|lille-fictif` ; sans paramètre, la page charge le
+  `replay.json` local, sinon Lyon. Tous les chemins de la page sont relatifs, le serveur local marche
+  comme avant. La publication DOIT échouer si un fichier de `data-perso/` (ou le `replay.json` local)
+  se retrouve dans le site publié : la trace réelle n'est jamais publiée. Pages est activé par Nicolas
+  (source « GitHub Actions »).
 
 ### Key Entities
 

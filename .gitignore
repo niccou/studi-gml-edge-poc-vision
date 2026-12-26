@@ -486,3 +486,6 @@ data-perso/
 
 # Generated replay file: may contain a personal trace (constitution, principle IV)
 viewer/replay.json
+
+# Demo replays written for GitHub Pages (scripts/pages-site.sh)
+viewer/replays/

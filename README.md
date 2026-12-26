@@ -13,6 +13,21 @@ Deux parties :
 
 Spécification, plan et contrats : `specs/001-visionneuse-replay/`. Décisions : `docs/decisions-en-attente.md`.
 
+## Démonstration en ligne
+
+La visionneuse est publiée sur GitHub Pages, avec deux rejeux de démonstration :
+
+- Lyon (jeu de l'énoncé) : <https://niccou.github.io/studi-gml-edge-poc-vision/?replay=lyon>
+- Lille fictif (zone MEL, export Sensor Logger inventé des tests) :
+  <https://niccou.github.io/studi-gml-edge-poc-vision/?replay=lille-fictif>
+
+**La trace réelle n'est jamais publiée.** Le site est construit par `.github/workflows/pages.yml` à
+chaque push sur `main`, avec `scripts/pages-site.sh` : seuls les fichiers suivis par Git de `viewer/`
+et `assets/charte/` sont copiés, plus les deux rejeux ci-dessus ; la publication échoue si un autre
+fichier, ou une copie d'un fichier de `data-perso/`, se retrouve dans le site.
+
+Sans paramètre `?replay=`, la page charge le `replay.json` local écrit par l'exporteur, sinon Lyon.
+
 ## Prérequis
 
 - SDK (kit de développement) .NET 10.

@@ -211,3 +211,21 @@ principe X de la constitution. Une entrée par échange significatif.
   retirés sur R ; contrôle statique dans `page-layout.test.mjs` ; contrat `viewer-ui.md` complété ;
   changements reportés sur les branches des étapes 4 et 5.
 - **Décision de Nicolas** : D9 = A (ci-dessus).
+
+## 2026-12-26 — Publication GitHub Pages (FR-020, T052 à T056)
+
+- **Tâche** : nouvelle fonctionnalité décidée par Nicolas : publier la visionneuse sur GitHub Pages.
+- **Outil et version** : Claude Code, modèle Claude Opus 5.5 (`claude-opus-5-5`).
+- **Demande** : workflow `pages.yml` sur push de `main` (exporteur `--no-open` pour Lyon et le Lille
+  fictif vers `replays/`, copie de `viewer/` et `assets/charte/`, `actions/deploy-pages`) ; choix du
+  rejeu par `?replay=lyon|lille-fictif` (défaut : `replay.json` local, puis Lyon) ; chemins relatifs ;
+  garde-fou : échec si un fichier de `data-perso/` est dans l'artefact ; README avec lien et « la trace
+  réelle n'est jamais publiée » ; Pages activé seulement avec l'accord de Nicolas.
+- **Résultat** : FR-020 et phase 8 ajoutées à la spec et aux tâches ; tests d'abord pour
+  `replaySources` et les chemins relatifs ; `scripts/pages-site.sh` (copie des seuls fichiers suivis
+  par Git, liste attendue, empreintes comparées à `data-perso/`) et son auto-test (`selftest`),
+  lancés aussi par la CI des PR (job `pages-site`) ;
+  vérifié en local : un fichier planté et une copie dans `data-perso/` font échouer le garde-fou.
+- **Décision de Nicolas** : Pages activé par Nicolas lui-même (source « GitHub Actions ») pendant le
+  travail ; l'agent a donc retiré la condition `PAGES_ENABLED` prévue, le déploiement suit chaque push
+  sur `main`.

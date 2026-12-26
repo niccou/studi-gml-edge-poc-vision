@@ -1,0 +1,55 @@
+name: Pages
+
+# Publishes the viewer with the demo replays Lyon and Lille (fictive) on GitHub Pages (FR-020).
+# The real trace is never published: scripts/pages-site.sh copies only files tracked by Git and fails
+# if anything from data-perso/ (or a local replay.json) ends up in the site.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build the site (no personal data, principle IV)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: 10.0.x
+      - uses: actions/setup-node@v5
+        with:
+          node-version: lts/*
+      - name: Exporter and page tests
+        run: |
+          dotnet test GmlEdge.Replay.slnx
+          node --test viewer/tests/*.test.mjs
+      - name: Build the site and run the guard
+        run: scripts/pages-site.sh build "$RUNNER_TEMP/site"
+      - name: Demo replays pass the page validation
+        run: node viewer/tests/validate-file.mjs "$RUNNER_TEMP/site/replays/lyon.json" "$RUNNER_TEMP/site/replays/lille-fictif.json"
+      - name: The guard itself refuses a planted personal file
+        run: scripts/pages-site.sh selftest "$RUNNER_TEMP/site"
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: ${{ runner.temp }}/site
+
+  deploy:
+    name: Deploy to GitHub Pages
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
