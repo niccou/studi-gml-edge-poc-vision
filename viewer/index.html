@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GreenMove Logistics — rejeu de trajet</title>
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="css/page.css">
+  <link rel="stylesheet" href="css/hud.css">
+</head>
+<body>
+  <header class="page-header">
+    <h1>Rejeu de trajet — POC Edge</h1>
+    <p class="playback" id="playback">x1 · en pause</p>
+  </header>
+
+  <aside class="side">
+    <section class="tablet" aria-label="HUD de la tablette">
+      <div class="screen">
+        <p class="mention mention-top" id="mention-top"></p>
+        <p class="speed" id="speed">— km/h</p>
+        <p class="badge" id="badge"><span class="badge-icon" id="badge-icon" aria-hidden="true"></span><span id="badge-text"></span></p>
+        <div class="centre" id="centre">
+          <p class="centre-title" id="centre-title"></p>
+          <p class="centre-subtitle" id="centre-subtitle"></p>
+        </div>
+        <p class="mention mention-bottom" id="mention-bottom"></p>
+      </div>
+    </section>
+
+    <section class="journal" aria-label="Journal des événements">
+      <h2>Journal</h2>
+      <ol id="journal"></ol>
+    </section>
+
+    <img class="logo" src="/assets/charte/logo-gml.svg" alt="GML">
+  </aside>
+
+  <main class="map-area">
+    <div id="map"></div>
+    <p class="banner" id="banner" hidden></p>
+    <div class="message" id="message" hidden></div>
+  </main>
+
+  <script src="vendor/leaflet/leaflet.js"></script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

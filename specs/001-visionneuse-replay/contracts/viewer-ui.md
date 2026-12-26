@@ -16,10 +16,18 @@ Espace ne fait pas défiler la page. Aucune action n'exige la souris.
 | Zone de l'écran | Contenu |
 |-----------------|---------|
 | Gauche | HUD (affichage tête haute) : tablette `#2b2b2b`, écran `#121417` |
-| Centre et droite | Carte OpenStreetMap cadrée sur la zone et tout le trajet, contour de la zone, marqueur camion, marques de freinage |
+| Centre et droite | Carte OpenStreetMap cadrée sur la zone et tout le trajet, contour de la zone, trace (D8), marqueur camion, marques de freinage |
 | Haut | Titre, vitesse de lecture active |
 | Bas gauche | Journal des événements, logo GML (`assets/charte/logo-gml.svg`) |
 | Bas droite | Vide : au moins 25 % de la largeur × 30 % de la hauteur (webcam, FR-015) ; attribution OSM et contrôles de zoom déplacés hors de cette zone |
+
+## Trace (D8)
+
+- Toute la trace en trait fin pointillé gris `#6f6f6f`, dessinée dès le chargement.
+- Un petit rond à chaque point GPS : gris `#6f6f6f` tant que le point n'est pas atteint ; une fois
+  atteint, couleur du badge de son niveau (`#2ecc71` niveau 0, `#f28c28` niveaux 1 et 2, `#e74c3c`
+  niveau 3), gardée jusqu'à R. R remet tous les ronds en gris. Aucun rond entre deux points : le
+  moteur décide aux points seulement.
 
 ## HUD
 

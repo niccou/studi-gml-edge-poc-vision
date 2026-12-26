@@ -1,0 +1,31 @@
+// Static checks of the page files: no browser is available in the container or the CI, so these tests
+// read index.html, page.css and app.js and check the rules that keep the map visible on a valid replay.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+
+const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
+const html = read('index.html');
+const css = read('css/page.css').replace(/\/\*[\s\S]*?\*\//g, '');
+const app = read('js/app.js');
+
+test('#message and #banner start hidden in index.html', () => {
+  assert.match(html, /<div class="message" id="message" hidden>/);
+  assert.match(html, /<p class="banner" id="banner" hidden>/);
+});
+
+test('page.css makes the hidden attribute win over display: flex', () => {
+  assert.match(css, /\[hidden\]\s*\{\s*display:\s*none\s*!important;?\s*\}/);
+});
+
+test('app.js shows #message only from showMessage, which runs only when loading fails', () => {
+  const unhide = [...app.matchAll(/\.hidden\s*=\s*false/g)].length;
+  assert.equal(unhide, 2, 'one for the message, one for the tile banner');
+  const showMessage = app.slice(app.indexOf('function showMessage'), app.indexOf('function renderHud'));
+  assert.match(showMessage, /box\.hidden = false/);
+  const start = app.slice(app.indexOf('async function start'));
+  const calls = [...start.matchAll(/showMessage\(/g)].length;
+  assert.equal(calls, 1);
+  const beforeCatchEnd = start.slice(0, start.indexOf('return;'));
+  assert.match(beforeCatchEnd, /catch \(error\) \{\s*showMessage\(/);
+});

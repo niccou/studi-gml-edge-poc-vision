@@ -1,0 +1,106 @@
+/* Page frame: GML charter, style « Forêt » (constitution, principle XII).
+   Only the colour variables of the :root of assets/charte/charte-gml.css named by the constitution;
+   the rest of that file is for the Reveal.js slides and is not imported. */
+:root {
+  --encre: #16352a;
+  --vert: #1f7a4d;
+  --orange: #d97706;
+  --texte: #33443d;
+  --doux: #5d6d66;
+  --trait: #d5ded9;
+  --fond: #ffffff;
+}
+
+* { box-sizing: border-box; }
+
+/* The hidden attribute must win over any display rule (.message and .banner use display: flex). */
+[hidden] { display: none !important; }
+
+html, body {
+  height: 100%;
+  margin: 0;
+  background: var(--fond);
+  color: var(--texte);
+  font-family: "Segoe UI", system-ui, sans-serif;
+}
+
+body {
+  display: grid;
+  grid-template-columns: 30rem 1fr;
+  grid-template-rows: auto 1fr;
+  grid-template-areas: "header header" "side map";
+}
+
+.page-header {
+  grid-area: header;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 0.75rem 1.5rem;
+  border-bottom: 1px solid var(--trait);
+}
+
+.page-header h1 { margin: 0; font-size: 1.6rem; color: var(--encre); }
+
+.playback { margin: 0; font-size: 1.1rem; color: var(--doux); }
+
+.side {
+  grid-area: side;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1rem 1.5rem;
+  min-height: 0;
+  border-right: 1px solid var(--trait);
+}
+
+.journal { flex: 1; min-height: 0; overflow: hidden; }
+
+.journal h2 { margin: 0 0 0.5rem; font-size: 1.1rem; color: var(--encre); }
+
+.journal ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  display: flex;
+  flex-direction: column-reverse;
+}
+
+.journal li { border-bottom: 1px solid var(--trait); }
+
+.logo { height: 2.5rem; align-self: flex-start; }
+
+.map-area { grid-area: map; position: relative; min-height: 0; }
+
+#map { position: absolute; inset: 0; }
+
+.banner {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  z-index: 1000;
+  margin: 0;
+  padding: 0.5rem 1rem;
+  background: var(--fond);
+  border: 1px solid var(--orange);
+  color: var(--encre);
+}
+
+.message {
+  position: absolute;
+  inset: 0;
+  z-index: 1100;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 3rem;
+  background: var(--fond);
+  color: var(--encre);
+  font-size: 1.3rem;
+}
+
+.message code { color: var(--vert); font-size: 1rem; }
+
+.truck { color: var(--encre); }

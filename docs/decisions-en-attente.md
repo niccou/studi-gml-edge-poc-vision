@@ -136,3 +136,23 @@ et ne l'analyse jamais (`GpsReading.cs`) ; l'ISO est donc accepté. Simplificati
 convertisseur écrit `timestamp` en ISO 8601 avec fuseau (`2026-12-26T12:53:20+01:00`), sans champ
 `datetime`. Horloges vérifiées : GPS et accéléromètre viennent de la même colonne `time` de Sensor
 Logger (nanosecondes Unix) ; sur un faux export, `12:53:20+01:00` = mesure `1766750000` (11:53:20 UTC).
+
+## D8 — ✅ tranché — Tracé du trajet sur la carte (FR-008, FR-009)
+
+**Constat** : la page dessine aujourd'hui le contour de la zone et le marqueur camion, mais pas la
+trace. Entre deux points, le marqueur glisse en ligne droite alors que le HUD reste figé sur le
+dernier point atteint (FR-009) : sans repère visible, le spectateur peut croire que le moteur décide
+en continu. Proposition de Nicolas (2026-12-26, revue de la PR étape 2).
+
+| Option | Description | Coût | Risque | Effet sur la vidéo |
+|--------|-------------|------|--------|--------------------|
+| A | Trace en trait fin pointillé (couleur `--encre` ou `--doux`) + petit rond à chaque point GPS ; affichage seul, aucune donnée nouvelle dans `replay.json` | Faible (une `L.polyline` et des `L.circleMarker` dans `app.js`) | Sur Lille (beaucoup de points), ronds serrés ; rayon à garder petit (3 à 4 px) | Montre que les décisions tombent aux points, pas entre eux |
+| B | Option A, et le rond du point atteint prend la couleur du badge (vert, orange, rouge) | Faible + une mise à jour par point atteint | Couleur répétée avec le HUD ; reste sans animation (principe XII) | Lien visible entre la carte et le HUD |
+| C | Pas de tracé (état actuel) | Nul | Malentendu possible sur « décision entre deux points » | Carte plus épurée |
+
+**Conseil de l'agent** : A ; B seulement si le lien carte/HUD paraît utile à l'oral.
+
+**Décision de Nicolas (2026-12-26)** : B. Trait fin pointillé gris pour toute la trace ; rond gris
+pour les points pas encore atteints ; chaque point atteint prend la couleur du badge de son niveau
+(vert, orange, rouge) et la garde. R remet tous les ronds en gris. Gris retenu par l'agent : `#6f6f6f`
+(« discret » du thème nuit, déjà dans la constitution).

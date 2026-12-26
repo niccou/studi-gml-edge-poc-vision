@@ -119,3 +119,42 @@ principe X de la constitution. Une entrée par échange significatif.
   port 8080 transféré ; job CI de tests ; tests écrits d'abord puis `TraceTime`, `ReplayWriter`,
   `CommandLine`, `ReplayModel` : 24 tests exporteur et 1 test page au vert ; `engine/` inchangé.
 - **Décision de Nicolas** : à relire dans la PR de cette étape.
+
+## 2026-12-26 — Réalisation, étape 2 : US1 et US2 (T015 à T034)
+
+- **Tâche** : `/speckit-implement`, phases 3 et 4 de `specs/001-visionneuse-replay/tasks.md`.
+- **Outil et version** : Claude Code, modèle Claude Opus 5.5 (`claude-opus-5-5`),
+  commande Spec Kit `/speckit-implement`.
+- **Demande** : MVP, deuxième PR empilée (US1 rejeu avec HUD, US2 pilotage clavier).
+- **Résultat** : tests écrits d'abord (référence Lyon, format, rattachement des freinages, serveur
+  local, HUD, horloge, journal, clavier), puis `ReplayBuilder`, `BrakingPlacement`, `LocalServer`,
+  `Program`, page (`index.html`, `page.css`, `hud.css`, `replay-model.js`, `app.js`) ; 53 tests
+  exporteur et 24 tests page au vert ; `engine/` inchangé. Page non vue dans un navigateur par
+  l'agent (aucun navigateur dans le conteneur) : contrôle visuel à faire par Nicolas.
+- **Décision de Nicolas** : à relire dans la PR de cette étape.
+
+## 2026-12-26 — Revue de la PR étape 2 : correctifs et D8
+
+- **Tâche** : retours de Nicolas sur la PR « Visionneuse, étape 2 ».
+- **Outil et version** : Claude Code, modèle Claude Opus 5.5 (`claude-opus-5-5`).
+- **Demande** : (1) bloquant : `[hidden] { display: none !important; }` dans `page.css`, le cadre
+  `.message` en `display: flex` masquait la carte ; test qui échoue si `#message` est visible au
+  chargement d'un rejeu valide ; (2) console « présent » au lieu de « present » ; (3) noter en D8 la
+  proposition « trace en pointillé + rond à chaque point GPS ».
+- **Résultat** : règle ajoutée ; `viewer/tests/page-layout.test.mjs` (contrôle statique, pas de
+  navigateur dans le conteneur ni la CI) vérifié en échec sans la règle et au vert avec ; console
+  corrigée (la valeur `present` du fichier, fixée par le contrat, ne change pas) ; D8 écrite avec
+  3 options, rien codé.
+- **Décision de Nicolas** : D8 à trancher.
+
+## 2026-12-26 — D8 tranchée : trace et ronds aux points GPS
+
+- **Tâche** : appliquer la décision D8 de Nicolas dans la PR étape 2 (tâches T050, T051 ajoutées).
+- **Outil et version** : Claude Code, modèle Claude Opus 5.5 (`claude-opus-5-5`).
+- **Demande** : D8 = B : trace en trait fin pointillé gris ; rond gris aux points non atteints ;
+  chaque point atteint prend la couleur du badge de son niveau et la garde ; R remet tout en gris.
+- **Résultat** : test d'abord (`pointTone`, 4 tests), puis `badgeTone`/`pointTone` dans
+  `replay-model.js` et le dessin dans `app.js` ; contrat `viewer-ui.md` § Trace. Choix de l'agent,
+  à relire : gris `#6f6f6f` (« discret » du thème nuit) ; un rond ne se colore qu'une fois le rejeu
+  lancé (horloge > 0), sinon le premier point serait vert au chargement et juste après R.
+- **Décision de Nicolas** : D8 = B (ci-dessus).
