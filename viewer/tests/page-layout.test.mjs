@@ -50,3 +50,48 @@ test('every path of the page is relative, so it works under the GitHub Pages fol
   assert.ok(!/fetch\(\s*['"`]\//.test(app), 'fetch with an absolute path');
   assert.match(app, /model\.replaySources\(window\.location\.search\)/);
 });
+
+// HUD readability on video (FR-016b): the mentions are #a0a0a0 (contrast >= 7:1 on the #121417 screen)
+// and at least 1rem, yet smaller and paler than the speed and the badge.
+const hud = read('css/hud.css').replace(/\/\*[\s\S]*?\*\//g, '');
+const rule = (selector) => {
+  const found = hud.match(new RegExp(`(?:^|\\})\\s*${selector.replace('.', '\\.')}\\s*\\{([^}]*)\\}`));
+  assert.ok(found, `rule ${selector} in hud.css`);
+  return found[1];
+};
+const property = (body, name) => body.match(new RegExp(`(?:^|;)\\s*${name}:\\s*([^;]+)`))?.[1].trim();
+const rem = (value) => Number(value.match(/^([\d.]+)rem$/)[1]);
+const luminance = (hex) => {
+  const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255)
+    .map((c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+};
+const contrast = (a, b) => {
+  const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x);
+  return (hi + 0.05) / (lo + 0.05);
+};
+
+test('HUD mentions are #a0a0a0, contrast at least 7:1 on the screen, and at least 1rem', () => {
+  const mention = rule('.mention');
+  const screen = property(rule('.screen'), 'background');
+  assert.equal(screen, '#121417');
+  assert.equal(property(mention, 'color'), '#a0a0a0');
+  assert.ok(contrast('#a0a0a0', screen) >= 7);
+  assert.ok(rem(property(mention, 'font-size')) >= 1);
+});
+
+test('HUD mentions stay smaller and paler than the speed and the badge', () => {
+  const mention = rule('.mention');
+  const speed = rule('.speed');
+  const badge = rule('.badge');
+  assert.ok(rem(property(mention, 'font-size')) < rem(property(speed, 'font-size')));
+  assert.ok(rem(property(mention, 'font-size')) < rem(property(badge, 'font-size')));
+  assert.ok(luminance(property(mention, 'color')) < luminance(property(speed, 'color')));
+});
+
+test('no HUD text is under 1rem (the « km/h » unit is part of the speed text)', () => {
+  assert.match(html, /<p class="speed" id="speed">— km\/h<\/p>/);
+  for (const [, value] of hud.matchAll(/font-size:\s*([^;}]+)/g)) {
+    assert.ok(rem(value.trim()) >= 1, `font-size ${value} in hud.css`);
+  }
+});

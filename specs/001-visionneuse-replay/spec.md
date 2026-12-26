@@ -289,6 +289,10 @@ cas limites et lire le message obtenu.
   tablette `#2b2b2b`, écran `#121417`, texte `#bdbdbd`, texte discret `#6f6f6f` ; badge vert `#2ecc71`
   (texte `#0f2a18`), orange `#f28c28` (texte `#1a1a1a`), rouge `#e74c3c` (texte blanc). Aucun
   élément NE DOIT clignoter ni s'animer pour attirer l'œil (constitution, principe XII).
+  Lisibilité en vidéo (décision de Nicolas du 2026-12-26) : les mentions « calcul embarqué » et
+  « Score du trajet : à l'arrêt » DOIVENT être en `#a0a0a0` (contraste ≥ 7:1 sur `#121417`) et à
+  1 rem minimum, tout en restant plus petites et plus pâles que la vitesse et le badge ; aucun texte
+  du HUD, unité « km/h » comprise, NE DOIT être sous 1 rem.
 - **FR-017** : Si le fichier de rejeu est absent ou invalide, la page DOIT afficher un message lisible
   qui nomme le problème et la commande pour le régénérer, jamais un écran blanc.
 

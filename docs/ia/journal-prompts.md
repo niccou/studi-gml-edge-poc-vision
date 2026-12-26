@@ -229,3 +229,23 @@ principe X de la constitution. Une entrée par échange significatif.
 - **Décision de Nicolas** : Pages activé par Nicolas lui-même (source « GitHub Actions ») pendant le
   travail ; l'agent a donc retiré la condition `PAGES_ENABLED` prévue, le déploiement suit chaque push
   sur `main`.
+
+## 2026-12-26 — Lisibilité du HUD en vidéo (FR-016b, T057 et T058)
+
+- **Tâche** : rendre lisibles en vidéo les mentions du HUD.
+- **Outil et version** : Claude Code, modèle Claude Opus 5.5 (`claude-opus-5-5`).
+- **Demande** : « calcul embarqué » et « Score du trajet : à l'arrêt » en `#a0a0a0` (contraste ≥ 7:1
+  sur `#121417`) et à 1 rem minimum, toujours plus petites et plus pâles que la vitesse et le badge ;
+  même règle pour l'unité « km/h » si elle est sous 1 rem ; mettre à jour FR-016b et le test de page.
+- **Résultat** : tests d'abord dans `page-layout.test.mjs` (couleur, contraste calculé : 7,06:1,
+  taille, hiérarchie, aucune taille sous 1 rem) ; `.mention` passée de `#6f6f6f` à 0,85 rem à
+  `#a0a0a0` à 1 rem ; « km/h » est dans le texte de la vitesse (3 rem), rien à changer ;
+  FR-016b et `contracts/viewer-ui.md` mis à jour. Le gris `#6f6f6f` reste celui de la trace et des
+  ronds (D8).
+- **Point signalé à Nicolas** : la constitution (principe XII) citait « texte discret `#6f6f6f` »
+  pour tout le HUD.
+- **Décision de Nicolas** : amender la constitution. Principe XII complété (mentions en `#a0a0a0`,
+  1 rem minimum, aucun texte du HUD sous 1 rem) ; version 2.0.0 → 2.1.0. L'agent avait proposé un
+  CORRECTIF, mais la règle de versionnement de la constitution réserve le CORRECTIF aux
+  formulations sans effet sur les règles : une couleur et une taille imposées sont une règle
+  étendue, donc MINEUR.

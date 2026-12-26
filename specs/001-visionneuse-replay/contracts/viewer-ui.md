@@ -33,10 +33,11 @@ Espace ne fait pas défiler la page. Aucune action n'exige la souris.
 
 ## HUD
 
-- Haut droite, texte discret `#6f6f6f` : « calcul embarqué ».
+- Haut droite, mention `#a0a0a0` à 1 rem (contraste ≥ 7:1 sur `#121417`, FR-016b) : « calcul embarqué ».
 - Vitesse : `speedKmh` arrondi à l'unité + « km/h », ou « — km/h » si `null` (Lyon).
 - Badge et zone centrale : table « Rendu du HUD » de [data-model.md](../data-model.md).
-- Bas, texte discret : « Score du trajet : à l'arrêt ». Aucune valeur de score.
+- Bas, même mention (`#a0a0a0`, 1 rem) : « Score du trajet : à l'arrêt ». Aucune valeur de score.
+- Aucun texte du HUD sous 1 rem ; l'unité « km/h » fait partie du texte de la vitesse (3 rem).
 - Couleurs : badge vert `#2ecc71` / texte `#0f2a18`, orange `#f28c28` / `#1a1a1a`, rouge `#e74c3c` /
   blanc ; zone centrale niveau 2 fond `#1f1a12`, niveau 3 fond `#2a1414` ; texte `#bdbdbd`.
 - Aucune transition, animation ni clignotement CSS dans le HUD (principe XII).

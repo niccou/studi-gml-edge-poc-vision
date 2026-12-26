@@ -145,6 +145,10 @@ HUD :
 - Il DOIT garder son propre thème nuit, celui des figures 2 et 3 de la copie :
   cadre de la tablette `#2b2b2b`, écran `#121417`, texte gris `#bdbdbd`,
   texte discret `#6f6f6f`.
+- Les mentions « calcul embarqué » et « Score du trajet : à l'arrêt » DOIVENT être en
+  `#a0a0a0` (contraste ≥ 7:1 sur l'écran `#121417`) et à 1 rem minimum, pour rester
+  lisibles en vidéo, tout en restant plus petites et plus pâles que la vitesse et le badge.
+  Aucun texte du HUD NE DOIT être sous 1 rem.
 - Badges : Hors ZFE (zone à faibles émissions) vert `#2ecc71` (texte `#0f2a18`) ;
   approche orange `#f28c28` (texte `#1a1a1a`) ; dans la ZFE rouge `#e74c3c`
   (texte blanc).
@@ -185,4 +189,4 @@ figures de la copie et à un affichage de nuit sobre qui ne distrait pas le cond
 - Contrôle de conformité : `/speckit-analyze` et la relecture de chaque PR vérifient le
   respect de chaque principe ; un écart non justifié bloque la fusion.
 
-**Version**: 2.0.0 | **Ratified**: 2026-12-26 | **Last Amended**: 2026-12-26
+**Version**: 2.1.0 | **Ratified**: 2026-12-26 | **Last Amended**: 2026-12-26
