@@ -16,7 +16,7 @@ Espace ne fait pas défiler la page. Aucune action n'exige la souris.
 | Zone de l'écran | Contenu |
 |-----------------|---------|
 | Gauche | HUD (affichage tête haute) : tablette `#2b2b2b`, écran `#121417` |
-| Centre et droite | Carte OpenStreetMap, contour de la zone, marqueur camion, marques de freinage |
+| Centre et droite | Carte OpenStreetMap cadrée sur la zone et tout le trajet, contour de la zone, marqueur camion, marques de freinage |
 | Haut | Titre, vitesse de lecture active |
 | Bas gauche | Journal des événements, logo GML (`assets/charte/logo-gml.svg`) |
 | Bas droite | Vide : au moins 25 % de la largeur × 30 % de la hauteur (webcam, FR-015) ; attribution OSM et contrôles de zoom déplacés hors de cette zone |
@@ -41,11 +41,15 @@ police `Segoe UI, system-ui`. Le reste de ce fichier n'est pas importé.
 
 | Cas | Message affiché à la place de la carte |
 |-----|-----------------------------------------|
-| `replay.json` absent | « Fichier de rejeu introuvable. » + commande de régénération |
+| `replay.json` absent (404) | « Fichier de rejeu introuvable. » + commande de régénération |
+| Autre échec HTTP ou réseau | « Fichier de rejeu inaccessible : <détail>. » + commande |
 | Vide ou JSON invalide | « Fichier de rejeu illisible : <détail>. » + commande |
 | Version inconnue | « Version de format inconnue : <n> (attendue : 1). » + commande |
 | Champ manquant ou invalide | « Fichier de rejeu invalide : <champ> <problème>. » + commande |
 | Tuiles indisponibles | Bandeau « Fond de carte indisponible » ; zone, marqueur, HUD et journal restent affichés |
+
+Les textes d'erreur sont produits par `viewer/js/replay-model.js` (testés, principe V) ;
+`app.js` ne fait que les afficher.
 
 ## Journal (FR-013)
 

@@ -25,8 +25,12 @@ dotnet run --project src/GmlEdge.Replay -- --zone <fichier> --gps <fichier> [opt
 
 ## Sortie console
 
-- Succès : chemin du fichier écrit, résumé (points, durée, points par état, freinages, accéléromètre
-  présent ou absent), puis adresse de la page (`http://localhost:8080/`) et « Ctrl+C pour arrêter ».
+- Succès : chemin du fichier écrit, résumé (points, durée, points par état, freinages dont ceux sans
+  point, accéléromètre présent ou absent, distances d'approche des niveaux 1 et 2), puis adresse de la
+  page (`http://localhost:8080/`) et « Ctrl+C pour arrêter ».
+- Ouverture : commande de la variable d'environnement `BROWSER` si elle existe (VS Code la fournit
+  dans le conteneur distant), sinon ouverture par le système ; un échec d'ouverture n'arrête pas le
+  serveur.
 - Erreur : une ligne `ERREUR : <fichier> : <problème>` sur la sortie d'erreur, par exemple
   `ERREUR : data/lyon/truck_gps.json : point 3 : heure absente`. Aucune trace d'exception.
 

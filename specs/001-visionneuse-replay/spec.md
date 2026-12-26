@@ -73,7 +73,7 @@ Spectateur : le jury Studi, qui regarde la vidéo.
 ### User Story 1 - Rejouer le scénario Lyon de l'énoncé (Priority: P1)
 
 Nicolas lance une seule commande. Le fichier de rejeu est produit à partir de la zone et de la trace
-Lyon de l'énoncé, puis la page s'ouvre, cadrée sur la zone. Il appuie sur Espace : le camion avance,
+Lyon de l'énoncé, puis la page s'ouvre, cadrée sur la zone et le trajet. Il appuie sur Espace : le camion avance,
 le HUD à gauche montre la vitesse, le badge ZFE passe du vert (dehors) à l'orange (approche) au
 point 3, puis au rouge (dans la zone) au point 4, avec le message d'alerte central correspondant.
 
@@ -86,7 +86,8 @@ l'état affiché aux points 3 et 4.
 **Acceptance Scenarios** :
 
 1. **Given** les données Lyon de l'énoncé, **When** Nicolas lance la commande unique, **Then** le
-   fichier de rejeu est écrit et la page s'ouvre cadrée sur le contour de la zone, lecture en pause.
+   fichier de rejeu est écrit et la page s'ouvre cadrée sur le contour de la zone et l'ensemble du trajet,
+   lecture en pause.
 2. **Given** la page ouverte, **When** le marqueur atteint le point 3, **Then** le badge est orange
    et affiche « ZFE 450 m » ; si le niveau d'alerte est 2, la zone centrale affiche « ZFE DANS
    450 m » ; la distance est celle du moteur, arrondie à 10 m.
@@ -217,16 +218,16 @@ cas limites et lire le message obtenu.
 - **FR-003b** : La vitesse DOIT venir de la trace (champ `speed`, en m/s), jamais d'un calcul de
   l'exporteur ni de la page ; l'exporteur la convertit seulement en km/h (× 3,6). Sans vitesse dans la
   trace, le point n'en a pas.
-- **FR-003d** : `scripts/convertir-sensorlogger.cs` DOIT produire la trace au format du moteur avec le
-  champ `speed` (m/s, tel que fourni par Sensor Logger), toujours sous `data-perso/` ; le README DOIT
-  donner la commande.
 - **FR-003c** : Un freinage violent DOIT être rattaché au point GPS le plus proche dans le temps
   seulement si la trace porte des horodatages date + heure complets et si le freinage tombe dans la
   période qu'elle couvre ; sinon il reste sans point.
-- **FR-004** : Le fichier de rejeu DOIT contenir la zone telle qu'elle a été transmise au moteur et un
-  résumé : nombre de points, durée du trajet, nombre de points par état ZFE, nombre de freinages
-  violents, présence ou absence de l'accéléromètre ; et les réglages transmis au moteur, dont les deux
-  distances d'approche.
+- **FR-003d** : `scripts/convertir-sensorlogger.cs` DOIT produire la trace au format du moteur avec le
+  champ `speed` (m/s, tel que fourni par Sensor Logger), toujours sous `data-perso/` ; le README DOIT
+  donner la commande.
+- **FR-004** : Le fichier de rejeu DOIT contenir la zone telle qu'elle a été transmise au moteur, les
+  réglages transmis au moteur (dont les deux distances d'approche) et un résumé : nombre de points,
+  durée du trajet, nombre de points par état ZFE, nombre de freinages violents, nombre de freinages
+  sans point, présence ou absence de l'accéléromètre.
 - **FR-005** : L'exporteur DOIT lire la zone au format du moteur, qui n'accepte qu'un polygone
   (vérification V4 faite : la zone MEL fournie est un contour unique de 2 832 sommets, lu entier). Une
   zone dans un autre format, dont un ensemble de plusieurs polygones, DOIT être refusée avec un message
@@ -241,7 +242,8 @@ cas limites et lire le message obtenu.
 
 **Page de rejeu**
 
-- **FR-008** : La page DOIT charger le fichier de rejeu, se cadrer sur la zone et dessiner son contour
+- **FR-008** : La page DOIT charger le fichier de rejeu, se cadrer sur l'ensemble zone + trajet (tous
+  les sommets et tous les points) et dessiner le contour de la zone
   sur une carte OpenStreetMap dont l'attribution reste visible en permanence.
 - **FR-009** : La page DOIT faire avancer un marqueur camion le long de la trace, dans l'ordre des
   heures des points, à la vitesse de lecture choisie. Entre deux points, le marqueur glisse en ligne
@@ -325,7 +327,8 @@ cas limites et lire le message obtenu.
   aucun clic de souris.
 - **SC-004** : 100 % des cas d'erreur listés dans les cas limites produisent un message lisible ;
   aucun ne donne un écran blanc ni une exception non gérée.
-- **SC-005** : Chaque changement d'état ZFE est visible sur le badge et dans le journal au moment où le
+- **SC-005** : Chaque changement d'état ZFE ou de niveau d'alerte est visible dans le HUD (badge ou
+  zone centrale) et dans le journal au moment où le
   marqueur atteint le point concerné, à toutes les vitesses de lecture.
 - **SC-006** : Un trajet d'une heure se rejoue en x20 en 3 minutes au plus.
 - **SC-007** : Aucune trace GPS personnelle n'apparaît dans l'historique Git du dépôt.
@@ -334,9 +337,14 @@ cas limites et lire le message obtenu.
 
 ## Assumptions
 
-- Les données Lyon de l'énoncé sont versionnées dans `data/lyon/` et la zone MEL (contour public des
-  95 communes) dans `data/lille/zfe-lille.json` (constitution, principe IV) ; la source et la licence
-  de la zone MEL sont citées dans le README.
+- Les données Lyon de l'énoncé sont versionnées dans `data/lyon/` et la zone MEL dans
+  `data/lille/zfe-lille.json` (constitution, principe IV) ; la source et la licence de la zone MEL sont
+  citées dans le README.
+- La zone MEL est le contour de l'EPCI (établissement public de coopération intercommunale)
+  Métropole européenne de Lille (95 communes), téléchargé sur geo.api.gouv.fr
+  (`https://geo.api.gouv.fr/epcis/200093201?format=geojson&geometry=contour`), sous Licence Ouverte
+  Etalab 2.0. C'est un périmètre approché : la ZFE réelle de la MEL a ses propres règles (véhicules,
+  horaires), que la visionneuse ne traite pas.
 - La charte GML style Forêt est fournie dans `assets/charte/` ; ses couleurs et celles du thème nuit du
   HUD sont fixées par la constitution (principe XII).
 - Les formats d'entrée (zone, trace, accéléromètre) sont ceux que `GmlEdge.Core` sait lire ; le choix

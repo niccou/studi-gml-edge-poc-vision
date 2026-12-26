@@ -92,3 +92,18 @@ principe X de la constitution. Une entrée par échange significatif.
   horloges GPS et accéléromètre identiques sur un faux export.
 - **Décision de Nicolas** : D7 A, simplifié en ISO dans `timestamp` puisque le moteur l'accepte ;
   commit et push, puis `/speckit-analyze` et `/speckit-implement` (MVP d'abord, une PR par étape).
+
+## 2026-12-26 — Analyse croisée (spec, plan, tâches) et corrections
+
+- **Tâche** : `/speckit-analyze` sur `specs/001-visionneuse-replay`, puis corrections.
+- **Outil et version** : Claude Code, modèle Claude Opus 5.5 (`claude-opus-5-5`),
+  commande Spec Kit `/speckit-analyze`.
+- **Demande** : vérifier la cohérence avant la réalisation.
+- **Résultat** : 11 constats, 1 critique (deux cas d'erreur de la page sans test, principe V),
+  couverture des exigences 100 %. Corrections : messages d'erreur de la page dans
+  `replay-model.js`, testés (T043) ; citations du modèle de données dans les tâches ; ouverture de la
+  page par `$BROWSER` puis le système ; SC-005, FR-004, contrat console, test « aucun score » ;
+  cadrage zone + trajet ; source et licence de la zone MEL.
+- **Décision de Nicolas** : toutes les corrections acceptées ; U1 cadrage zone + trajet ; I2 gardé
+  comme filet de sécurité ; U2 : contour de l'EPCI MEL (95 communes) de geo.api.gouv.fr, Licence
+  Ouverte Etalab 2.0, périmètre approché à signaler dans le README.
