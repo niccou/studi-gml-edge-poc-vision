@@ -163,9 +163,9 @@ français, code et commits en anglais.
 
 **Purpose**: documentation, vérifications finales, traçabilité
 
-- [ ] T047 Écrire `README.md` (français) : prérequis ; commande unique Lyon et Lille ; adresse `http://localhost:8080` et transfert du port depuis le conteneur ; touches ; seuils des niveaux 1 et 2 et réglages du moteur ; vitesse en m/s convertie en km/h ; freinages placés seulement avec des dates-heures complètes ; zone MEL : contour de l'EPCI (établissement public de coopération intercommunale) Métropole européenne de Lille (95 communes), téléchargé sur geo.api.gouv.fr (https://geo.api.gouv.fr/epcis/200093201?format=geojson&geometry=contour), Licence Ouverte Etalab 2.0, contour unique de 2 832 sommets, le moteur n'accepte qu'un polygone (FR-005) ; avertissement : périmètre approché, la ZFE réelle de la MEL a ses propres règles (véhicules, horaires) ; commande de `scripts/convertir-sensorlogger.cs` ; règle « `engine/` jamais modifié » et `scripts/engine-checksum.sh` (FR-018, FR-019)
+- [X] T047 Écrire `README.md` (français) : prérequis ; commande unique Lyon et Lille ; adresse `http://localhost:8080` et transfert du port depuis le conteneur ; touches ; seuils des niveaux 1 et 2 et réglages du moteur ; vitesse en m/s convertie en km/h ; freinages placés seulement avec des dates-heures complètes ; zone MEL : contour de l'EPCI (établissement public de coopération intercommunale) Métropole européenne de Lille (95 communes), téléchargé sur geo.api.gouv.fr (https://geo.api.gouv.fr/epcis/200093201?format=geojson&geometry=contour), Licence Ouverte Etalab 2.0, contour unique de 2 832 sommets, le moteur n'accepte qu'un polygone (FR-005) ; avertissement : périmètre approché, la ZFE réelle de la MEL a ses propres règles (véhicules, horaires) ; commande de `scripts/convertir-sensorlogger.cs` ; règle « `engine/` jamais modifié » et `scripts/engine-checksum.sh` (FR-018, FR-019)
 - [ ] T048 [P] Vérifier `scripts/engine-checksum.sh --check` et `git ls-files -- data-perso` (vide), puis dérouler quickstart.md de bout en bout sur une machine propre (SC-001)
-- [ ] T049 [P] Ajouter l'entrée de la réalisation dans `docs/ia/journal-prompts.md` (principe X)
+- [X] T049 [P] Ajouter l'entrée de la réalisation dans `docs/ia/journal-prompts.md` (principe X)
 
 ---
 

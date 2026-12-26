@@ -186,6 +186,20 @@ principe X de la constitution. Une entrée par échange significatif.
   la page. 78 tests exporteur, 48 tests page.
 - **Décision de Nicolas** : aucune nouvelle ; D9 toujours en attente.
 
+## 2026-12-26 — Réalisation, étape 5 : finitions (T047, T049)
+
+- **Tâche** : `/speckit-implement`, phase 7 de `tasks.md` sauf T048 (déroulé du guide sur une machine
+  propre, fait par Nicolas sur son PC) ; PR empilée sur l'étape 4.
+- **Outil et version** : Claude Code, modèle Claude Opus 5.5 (`claude-opus-5-5`).
+- **Résultat** : `README.md` en français (prérequis, commande unique Lyon et Lille, port 8080 et
+  transfert depuis le conteneur, options, touches, niveaux et réglages du moteur, vitesse en m/s →
+  km/h, règle de placement des freinages, source et licence de la zone MEL, avertissement « périmètre
+  approché », convertisseur Sensor Logger, moteur figé et somme de contrôle) ; chemins de la trace
+  Lille alignés dans `quickstart.md` (`data-perso/douai-lille/gps.json`, sortie du convertisseur).
+- **Restent** : D9 (aspect de la marque de freinage, dessin de T039) ; T041 (vrai trajet du
+  2026-12-29) ; T048 (Nicolas).
+- **Décision de Nicolas** : aucune nouvelle.
+
 ## 2026-12-26 — D9 tranchée : marque de freinage ; en-tête du convertisseur
 
 - **Tâche** : appliquer D9 dans la PR étape 3 (T039) et corriger l'en-tête du convertisseur.
