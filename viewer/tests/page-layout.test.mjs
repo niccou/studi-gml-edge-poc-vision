@@ -29,3 +29,9 @@ test('app.js shows #message only from showMessage, which runs only when loading 
   const beforeCatchEnd = start.slice(0, start.indexOf('return;'));
   assert.match(beforeCatchEnd, /catch \(error\) \{\s*showMessage\(/);
 });
+
+test('braking marks are dark rings of 9 px drawn from brakingMarks, removed when R clears them (D9)', () => {
+  assert.match(app, /BRAKING_RING = \{ radius: 9, weight: 2, color: '#16352a', fill: false, interactive: false \}/);
+  assert.match(app, /syncBrakingRings\(map, rings, replay\.points, model\.brakingMarks\(replay\.points, state\)\)/);
+  assert.match(app, /ring\.remove\(\)/);
+});
