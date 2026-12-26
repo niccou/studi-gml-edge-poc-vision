@@ -173,6 +173,19 @@ principe X de la constitution. Une entrée par échange significatif.
 - **Arrêt** : aspect de la marque de freinage non fixé → D9 ouverte, dessin non codé (principe I).
 - **Décision de Nicolas** : D9 à trancher.
 
+## 2026-12-26 — Réalisation, étape 4 : US4 messages d'erreur (T042 à T046)
+
+- **Tâche** : `/speckit-implement`, phase 6 de `tasks.md`, PR empilée sur l'étape 3.
+- **Outil et version** : Claude Code, modèle Claude Opus 5.5 (`claude-opus-5-5`).
+- **Résultat** : logique de `Program.cs` déplacée dans `Exporter` (testée sans lancer de processus) ;
+  17 cas d'erreur d'entrée (un fichier par cas dans `data/invalid/`, dont une zone GeoJSON
+  `MultiPolygon`) : une ligne `ERREUR : <fichier> : <problème>`, code 1, sortie inchangée, aucune
+  trace d'exception ; code 2 pour la ligne de commande. Page : `validateReplay` (règles de
+  contracts/replay-format.md), `loadErrorMessage`, `tileErrorBanner`, aucun texte d'erreur dans
+  `app.js` ; CI : les fichiers écrits par l'exporteur (Lyon, Lille fictif) passent la validation de
+  la page. 78 tests exporteur, 48 tests page.
+- **Décision de Nicolas** : aucune nouvelle ; D9 toujours en attente.
+
 ## 2026-12-26 — D9 tranchée : marque de freinage ; en-tête du convertisseur
 
 - **Tâche** : appliquer D9 dans la PR étape 3 (T039) et corriger l'en-tête du convertisseur.

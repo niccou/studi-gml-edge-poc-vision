@@ -24,10 +24,17 @@ test('app.js shows #message only from showMessage, which runs only when loading 
   const showMessage = app.slice(app.indexOf('function showMessage'), app.indexOf('function renderHud'));
   assert.match(showMessage, /box\.hidden = false/);
   const start = app.slice(app.indexOf('async function start'));
-  const calls = [...start.matchAll(/showMessage\(/g)].length;
-  assert.equal(calls, 1);
-  const beforeCatchEnd = start.slice(0, start.indexOf('return;'));
-  assert.match(beforeCatchEnd, /catch \(error\) \{\s*showMessage\(/);
+  assert.equal([...start.matchAll(/showMessage\(/g)].length, 1);
+  assert.match(start, /if \(error\) \{\s*showMessage\(error\);\s*return;/);
+});
+
+test('app.js writes no error text: every message comes from replay-model.js (T046)', () => {
+  for (const text of ['Fichier de rejeu', 'Fond de carte', 'introuvable', 'inaccessible', 'illisible', 'dotnet run']) {
+    assert.ok(!app.includes(text), text);
+  }
+  assert.match(app, /model\.loadErrorMessage\(/);
+  assert.match(app, /model\.validateReplay\(/);
+  assert.match(app, /model\.tileErrorBanner\(\)/);
 });
 
 test('braking marks are dark rings of 9 px drawn from brakingMarks, removed when R clears them (D9)', () => {

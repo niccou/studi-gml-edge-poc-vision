@@ -201,3 +201,183 @@ export function brakingMarks(points, state) {
   }
   return marks;
 }
+
+// --- Error messages (FR-017, contracts/viewer-ui.md § Messages d'erreur) --------------------
+// Every text the page shows on an error is written here, so that it is tested; app.js only shows it.
+
+/** Command that rewrites replay.json, recalled under every message about the replay file. */
+export const REGENERATE_COMMAND = 'dotnet run --project src/GmlEdge.Replay -- --zone <zone.json> --gps <trace.json>';
+
+const replayError = (text) => ({ text, command: REGENERATE_COMMAND });
+
+/** Message for a failed request of /replay.json: HTTP status, or null when the server cannot be reached. */
+export function loadErrorMessage(status) {
+  if (status === 404) {
+    return replayError('Fichier de rejeu introuvable.');
+  }
+  if (status === null || status === undefined) {
+    return replayError('Fichier de rejeu inaccessible : serveur injoignable (l’exporteur est-il lancé ?).');
+  }
+  return replayError(`Fichier de rejeu inaccessible : réponse HTTP ${status}.`);
+}
+
+/** Banner shown over the map when OpenStreetMap tiles cannot be loaded. */
+export function tileErrorBanner() {
+  return 'Fond de carte indisponible';
+}
+
+const KINDS = {
+  text: [(v) => typeof v === 'string', 'texte attendu'],
+  textOrNull: [(v) => v === null || typeof v === 'string', 'texte ou null attendu'],
+  number: [(v) => typeof v === 'number' && Number.isFinite(v), 'nombre attendu'],
+  numberOrNull: [(v) => v === null || (typeof v === 'number' && Number.isFinite(v)), 'nombre ou null attendu'],
+  integer: [(v) => Number.isInteger(v), 'entier attendu'],
+  integerOrNull: [(v) => v === null || Number.isInteger(v), 'entier ou null attendu'],
+  boolean: [(v) => typeof v === 'boolean', 'booléen attendu'],
+  object: [(v) => typeof v === 'object' && v !== null && !Array.isArray(v), 'objet attendu'],
+  list: [(v) => Array.isArray(v), 'liste attendue'],
+};
+
+class InvalidField extends Error {}
+
+const fail = (path, problem) => {
+  throw new InvalidField(`${path} ${problem}`);
+};
+
+// Checks that node[key] is present and of the given kind, then returns it.
+function field(node, key, path, kind) {
+  if (!(key in node)) {
+    fail(path, 'absent');
+  }
+  const [isKind, expected] = KINDS[kind];
+  if (!isKind(node[key])) {
+    fail(path, expected);
+  }
+  return node[key];
+}
+
+function within(value, path, isAllowed, allowed) {
+  if (value !== null && !isAllowed(value)) {
+    fail(path, `hors de ses valeurs (${allowed})`);
+  }
+}
+
+const atLeastZero = (path, value) => within(value, path, (v) => v >= 0, '≥ 0');
+
+const oneOf = (path, value, values) => within(value, path, (v) => values.includes(v), values.join(', '));
+
+function checkPoint(point, path, previous) {
+  field(point, 'rank', `${path}.rank`, 'integer');
+  field(point, 'id', `${path}.id`, 'textOrNull');
+  field(point, 'time', `${path}.time`, 'textOrNull');
+  const t = field(point, 't', `${path}.t`, 'number');
+  within(field(point, 'lat', `${path}.lat`, 'number'), `${path}.lat`, (v) => v >= -90 && v <= 90, '−90 à 90');
+  within(field(point, 'lon', `${path}.lon`, 'number'), `${path}.lon`, (v) => v >= -180 && v <= 180, '−180 à 180');
+  atLeastZero(`${path}.speedKmh`, field(point, 'speedKmh', `${path}.speedKmh`, 'numberOrNull'));
+  oneOf(`${path}.zfeState`, field(point, 'zfeState', `${path}.zfeState`, 'text'), ['OUT', 'APPROACH', 'IN']);
+  oneOf(`${path}.zoneEvent`, field(point, 'zoneEvent', `${path}.zoneEvent`, 'text'), ['NONE', 'APPROACH', 'ENTRY', 'EXIT']);
+  atLeastZero(`${path}.distanceToEdgeMeters`, field(point, 'distanceToEdgeMeters', `${path}.distanceToEdgeMeters`, 'number'));
+  within(field(point, 'alertLevel', `${path}.alertLevel`, 'integer'), `${path}.alertLevel`, (v) => v >= 0 && v <= 3, '0 à 3');
+  field(point, 'harshBraking', `${path}.harshBraking`, 'boolean');
+  if (previous === null && t !== 0) {
+    fail(`${path}.t`, '0 attendu pour le premier point');
+  }
+  if (previous !== null && t < previous.t) {
+    fail(`${path}.t`, 'heure qui recule');
+  }
+}
+
+function checkReplay(replay) {
+  const engine = field(replay, 'engine', 'engine', 'object');
+  field(engine, 'tag', 'engine.tag', 'text');
+  field(engine, 'commit', 'engine.commit', 'text');
+
+  const parameters = field(replay, 'parameters', 'parameters', 'object');
+  for (const key of ['level1WarnDistanceMeters', 'level2WarnDistanceMeters', 'brakingThresholdMps2', 'smoothingWindowMs', 'refractoryPeriodMs']) {
+    field(parameters, key, `parameters.${key}`, 'number');
+  }
+  if (parameters.level2WarnDistanceMeters >= parameters.level1WarnDistanceMeters) {
+    fail('parameters.level2WarnDistanceMeters', 'doit être inférieure à level1WarnDistanceMeters');
+  }
+
+  const zone = field(replay, 'zone', 'zone', 'object');
+  field(zone, 'name', 'zone.name', 'text');
+  const vertices = field(zone, 'vertices', 'zone.vertices', 'list');
+  vertices.forEach((vertex, index) => {
+    const isPair = Array.isArray(vertex) && vertex.length === 2 && vertex.every((v) => typeof v === 'number' && Number.isFinite(v));
+    if (!isPair) {
+      fail(`zone.vertices[${index}]`, 'paire [lat, lon] attendue');
+    }
+  });
+  if (vertices.length < 3) {
+    fail('zone.vertices', 'au moins 3 sommets attendus');
+  }
+  field(zone, 'closedAutomatically', 'zone.closedAutomatically', 'boolean');
+
+  const points = field(replay, 'points', 'points', 'list');
+  if (points.length < 2) {
+    fail('points', 'au moins 2 points attendus');
+  }
+  points.forEach((point, index) => {
+    const path = `points[${index}]`;
+    if (!KINDS.object[0](point)) {
+      fail(path, 'objet attendu');
+    }
+    checkPoint(point, path, index === 0 ? null : points[index - 1]);
+  });
+
+  field(replay, 'brakings', 'brakings', 'list').forEach((braking, index) => {
+    const path = `brakings[${index}]`;
+    if (!KINDS.object[0](braking)) {
+      fail(path, 'objet attendu');
+    }
+    field(braking, 'timestamp', `${path}.timestamp`, 'text');
+    field(braking, 'accelerationYMps2', `${path}.accelerationYMps2`, 'number');
+    field(braking, 'pointRank', `${path}.pointRank`, 'integerOrNull');
+  });
+
+  const summary = field(replay, 'summary', 'summary', 'object');
+  atLeastZero('summary.pointCount', field(summary, 'pointCount', 'summary.pointCount', 'integer'));
+  atLeastZero('summary.durationSeconds', field(summary, 'durationSeconds', 'summary.durationSeconds', 'number'));
+  const byState = field(summary, 'pointsByState', 'summary.pointsByState', 'object');
+  for (const key of ['OUT', 'APPROACH', 'IN']) {
+    atLeastZero(`summary.pointsByState.${key}`, field(byState, key, `summary.pointsByState.${key}`, 'integer'));
+  }
+  atLeastZero('summary.harshBrakingCount', field(summary, 'harshBrakingCount', 'summary.harshBrakingCount', 'integer'));
+  oneOf('summary.accelerometer', field(summary, 'accelerometer', 'summary.accelerometer', 'text'), ['present', 'absent']);
+  atLeastZero('summary.unplacedBrakingCount', field(summary, 'unplacedBrakingCount', 'summary.unplacedBrakingCount', 'integer'));
+}
+
+/**
+ * Reads and checks the text of replay.json against contracts/replay-format.md § Règles before anything is
+ * shown. Returns { replay } when valid, otherwise { error: { text, command } }. Unknown fields are ignored.
+ */
+export function validateReplay(text) {
+  if (text.trim() === '') {
+    return { error: replayError('Fichier de rejeu illisible : fichier vide.') };
+  }
+  let replay;
+  try {
+    replay = JSON.parse(text);
+  } catch (exception) {
+    return { error: replayError(`Fichier de rejeu illisible : ${exception.message.replace(/\.$/, '')}.`) };
+  }
+  if (!KINDS.object[0](replay)) {
+    return { error: replayError('Fichier de rejeu invalide : le fichier n’est pas un objet JSON.') };
+  }
+  if (!('formatVersion' in replay)) {
+    return { error: replayError('Fichier de rejeu invalide : formatVersion absent.') };
+  }
+  if (replay.formatVersion !== FORMAT_VERSION) {
+    return { error: replayError(`Version de format inconnue : ${JSON.stringify(replay.formatVersion)} (attendue : ${FORMAT_VERSION}).`) };
+  }
+  try {
+    checkReplay(replay);
+  } catch (exception) {
+    if (exception instanceof InvalidField) {
+      return { error: replayError(`Fichier de rejeu invalide : ${exception.message}.`) };
+    }
+    throw exception;
+  }
+  return { replay };
+}
