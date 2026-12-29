@@ -384,10 +384,11 @@ export function validateReplay(text) {
 
 // --- Replay choice (FR-020): GitHub Pages serves the demo replays, the local server replay.json -------
 
-/** Demo replays published with the page, by their ?replay= name (lyon-1hz: simulated 1 Hz trace). */
+/** Demo replays published with the page, by their ?replay= name (lyon-1hz: simulated 1 Hz trace; lyon-reel: same trace, official zone). */
 export const PUBLISHED_REPLAYS = {
   lyon: 'replays/lyon.json',
   'lyon-1hz': 'replays/lyon-1hz.json',
+  'lyon-reel': 'replays/lyon-reel.json',
   'lille-fictif': 'replays/lille-fictif.json',
 };
 

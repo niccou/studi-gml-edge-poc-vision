@@ -15,17 +15,19 @@ Spécification, plan et contrats : `specs/001-visionneuse-replay/`. Décisions :
 
 ## Démonstration en ligne
 
-La visionneuse est publiée sur GitHub Pages, avec trois rejeux de démonstration :
+La visionneuse est publiée sur GitHub Pages, avec quatre rejeux de démonstration :
 
 - Lyon (jeu de l'énoncé) : <https://niccou.github.io/studi-gml-edge-poc-vision/?replay=lyon>
 - Lyon à 1 Hz (trace **simulée**, même chemin, un point par seconde ; à regarder en x20) :
   <https://niccou.github.io/studi-gml-edge-poc-vision/?replay=lyon-1hz>
+- Lyon, zone réelle (périmètre officiel de la Métropole de Lyon, 750 sommets, même trace **simulée**) :
+  <https://niccou.github.io/studi-gml-edge-poc-vision/?replay=lyon-reel>
 - Lille fictif (zone MEL, export Sensor Logger inventé des tests) :
   <https://niccou.github.io/studi-gml-edge-poc-vision/?replay=lille-fictif>
 
 **La trace réelle n'est jamais publiée.** Le site est construit par `.github/workflows/pages.yml` à
 chaque push sur `main`, avec `scripts/pages-site.sh` : seuls les fichiers suivis par Git de `viewer/`
-et `assets/charte/` sont copiés, plus les trois rejeux ci-dessus ; la publication échoue si un autre
+et `assets/charte/` sont copiés, plus les quatre rejeux ci-dessus ; la publication échoue si un autre
 fichier, ou une copie d'un fichier de `data-perso/`, se retrouve dans le site.
 
 Sans paramètre `?replay=`, la page charge le `replay.json` local écrit par l'exporteur, sinon Lyon.
@@ -54,6 +56,10 @@ dotnet run --project src/GmlEdge.Replay -- \
 # Même chemin à 1 Hz (trace simulée, 582 points, sans accéléromètre) : à lire en x20 (touche 3)
 dotnet run --project src/GmlEdge.Replay -- \
   --zone data/lyon/lyon_polygon.json --gps data/lyon-simule/truck_gps_1hz_simule.json
+
+# Même trace simulée, avec le périmètre officiel de la ZFE de Lyon
+dotnet run --project src/GmlEdge.Replay -- \
+  --zone data/lyon-reel/zfe-lyon.json --gps data/lyon-simule/truck_gps_1hz_simule.json
 
 # Zone MEL et trace Douai → Lille (trace personnelle, voir plus bas)
 dotnet run --project src/GmlEdge.Replay -- \

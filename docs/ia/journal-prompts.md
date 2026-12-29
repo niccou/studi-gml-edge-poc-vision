@@ -275,3 +275,14 @@ principe X de la constitution. Une entrée par échange significatif.
   FR-014b ajoutée à la spec et au contrat de la page. `engine/` n'est pas touché.
 - **Décision de Nicolas** : Claude peut modifier ce dépôt, qui est un plus et ne fait pas partie du
   rendu demandé.
+
+## 2026-12-29 — Zone réelle de la ZFE de Lyon
+
+- **Tâche** : rejouer Lyon avec le périmètre officiel, à côté de la zone simplifiée (FR-020).
+- **Outil et version** : Claude Code, modèle Claude Opus 5.6 (`claude-opus-5-6`).
+- **Demande** : une version réelle de la ZFE de Lyon à côté de la zone simplifiée.
+- **Résultat** : `data/lyon-reel/zfe-lyon.json` (750 sommets, données ouvertes de la Métropole de Lyon),
+  rejeu `?replay=lyon-reel` avec la trace simulée, test de référence C#. `engine/` et `data/lyon/` ne
+  sont pas touchés.
+- **Point signalé à Nicolas** : la trace simulée ne suit pas les routes ; elle entre 3 fois dans la zone
+  réelle et en sort 2 fois.

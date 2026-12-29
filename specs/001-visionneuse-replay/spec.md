@@ -318,6 +318,10 @@ cas limites et lire le message obtenu.
   pas des données réelles) avec la zone de Lyon. Il montre qu'à 1 Hz le moteur détecte l'entrée à la
   frontière (niveau 1 au rang 134, niveau 2 au rang 204, entrée au rang 243, 8 m après le bord). Un
   seul camion par carte : les rejeux se jouent l'un après l'autre.
+  Ajout du 2026-12-29 (décision de Nicolas) : un quatrième rejeu, Lyon avec le périmètre officiel de la
+  ZFE (`?replay=lyon-reel`, `data/lyon-reel/`, Licence Ouverte 2.0) et la même trace simulée. Celle-ci
+  ne suit pas les routes et coupe le bord réel 5 fois (3 entrées, 2 sorties). La zone de l'énoncé reste
+  inchangée.
 
 ### Key Entities
 
