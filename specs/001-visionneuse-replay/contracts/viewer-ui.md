@@ -9,7 +9,8 @@
 | R | Retour au point 1, en pause, HUD, marques de freinage et journal vidés |
 | Autre | Aucun effet |
 
-Espace ne fait pas défiler la page. Aucune action n'exige la souris.
+Espace ne fait pas défiler la page. Aucune action du rejeu n'exige la souris.
+La carte se déplace par cliquer-glisser, sans changer l'état du rejeu (FR-008b).
 
 ## Disposition (1920 × 1080)
 

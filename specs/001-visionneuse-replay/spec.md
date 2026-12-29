@@ -245,6 +245,8 @@ cas limites et lire le message obtenu.
 - **FR-008** : La page DOIT charger le fichier de rejeu, se cadrer sur l'ensemble zone + trajet (tous
   les sommets et tous les points) et dessiner le contour de la zone
   sur une carte OpenStreetMap dont l'attribution reste visible en permanence.
+- **FR-008b** (ajout du 2026-12-29, demande de Nicolas) : La carte DOIT pouvoir être déplacée par
+  cliquer-glisser, sans changer l'état du rejeu ; recharger la page rend le cadrage de départ.
 - **FR-009** : La page DOIT faire avancer un marqueur camion le long de la trace, dans l'ordre des
   heures des points, à la vitesse de lecture choisie. Entre deux points, le marqueur glisse en ligne
   droite de l'un à l'autre. Le HUD reste figé sur les valeurs du dernier point atteint jusqu'à
