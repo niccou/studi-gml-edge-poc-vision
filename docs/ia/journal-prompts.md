@@ -286,3 +286,11 @@ principe X de la constitution. Une entrée par échange significatif.
   sont pas touchés.
 - **Point signalé à Nicolas** : la trace simulée ne suit pas les routes ; elle entre 3 fois dans la zone
   réelle et en sort 2 fois.
+
+## 2026-12-29 — Carte déplaçable
+
+- **Tâche** : pouvoir déplacer la carte après un zoom (FR-008b).
+- **Outil et version** : Claude Code, modèle Claude Opus 5.6 (`claude-opus-5-6`).
+- **Demande** : « on ne peut pas déplacer la carte quand on zoom ».
+- **Résultat** : cliquer-glisser activé dans Leaflet ; la molette reste désactivée et le clavier ne
+  change pas.

@@ -99,7 +99,8 @@ invalide.
 | 1, 2, 3 | Vitesse x1, x5, x20 (affichée en haut) |
 | R | Retour au point 1, en pause ; HUD, ronds de la trace, marques et journal remis à zéro |
 
-Aucune souris n'est nécessaire ; le coin bas droit reste vide pour la webcam.
+Aucune souris n'est nécessaire. Après un zoom avec les boutons + et −, la carte se déplace à la souris
+(cliquer-glisser) ; recharger la page rend le cadrage de départ ; le coin bas droit reste vide pour la webcam.
 
 ## Ce que montre le HUD
 

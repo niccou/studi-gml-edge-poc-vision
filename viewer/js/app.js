@@ -64,7 +64,7 @@ function createMap(replay) {
     zoomControl: false,
     attributionControl: false,
     scrollWheelZoom: false,
-    dragging: false,
+    dragging: true, // after a zoom with the buttons, the mouse moves the map (FR-008b)
     doubleClickZoom: false,
     boxZoom: false,
     keyboard: false,
