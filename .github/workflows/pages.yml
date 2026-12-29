@@ -36,7 +36,7 @@ jobs:
       - name: Build the site and run the guard
         run: scripts/pages-site.sh build "$RUNNER_TEMP/site"
       - name: Demo replays pass the page validation
-        run: node viewer/tests/validate-file.mjs "$RUNNER_TEMP/site/replays/lyon.json" "$RUNNER_TEMP/site/replays/lyon-1hz.json" "$RUNNER_TEMP/site/replays/lille-fictif.json"
+        run: node viewer/tests/validate-file.mjs "$RUNNER_TEMP/site/replays/lyon.json" "$RUNNER_TEMP/site/replays/lyon-1hz.json" "$RUNNER_TEMP/site/replays/lyon-reel.json" "$RUNNER_TEMP/site/replays/lille-fictif.json"
       - name: The guard itself refuses a planted personal file
         run: scripts/pages-site.sh selftest "$RUNNER_TEMP/site"
       - uses: actions/upload-pages-artifact@v4

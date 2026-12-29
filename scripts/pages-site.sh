@@ -3,12 +3,12 @@
 #   scripts/pages-site.sh build <folder>   demo replays + files tracked by Git, then check
 #   scripts/pages-site.sh check <folder>   guard only
 #   scripts/pages-site.sh selftest <folder> on a built site: the guard must refuse a planted file
-# The real trace is never published: only data/lyon/, data/lyon-simule/ (simulated) and the fictive
+# The real trace is never published: only data/lyon/, data/lyon-simule/ (simulated), data/lyon-reel/ (official zone) and the fictive
 # Sensor Logger export of the tests.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-REPLAYS=(replays/lyon.json replays/lyon-1hz.json replays/lille-fictif.json)
+REPLAYS=(replays/lyon.json replays/lyon-1hz.json replays/lyon-reel.json replays/lille-fictif.json)
 
 # Site files from Git only: an untracked file (viewer/replay.json, data-perso/...) can never be copied.
 tracked_site_files() {
@@ -63,6 +63,8 @@ build() {
     --accelerometer data/lyon/accelerometer_data.csv --output "$site/replays/lyon.json" --no-open
   dotnet run --project src/GmlEdge.Replay -- --zone data/lyon/lyon_polygon.json \
     --gps data/lyon-simule/truck_gps_1hz_simule.json --output "$site/replays/lyon-1hz.json" --no-open
+  dotnet run --project src/GmlEdge.Replay -- --zone data/lyon-reel/zfe-lyon.json \
+    --gps data/lyon-simule/truck_gps_1hz_simule.json --output "$site/replays/lyon-reel.json" --no-open
   dotnet run --project src/GmlEdge.Replay -- --zone data/lille/zfe-lille.json \
     --gps tests/GmlEdge.Replay.Tests/data/lille-approche/gps.json \
     --accelerometer tests/GmlEdge.Replay.Tests/data/lille-approche/accel.csv \
