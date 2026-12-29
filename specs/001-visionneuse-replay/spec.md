@@ -278,6 +278,8 @@ cas limites et lire le message obtenu.
   fin du trajet.
 - **FR-014** : Le clavier DOIT suffire : Espace lance ou met en pause, 1, 2 et 3 règlent la vitesse à
   x1, x5 et x20, R remet le rejeu au premier point, en pause, HUD, marques et journal vidés.
+- **FR-014b** : L'en-tête de la page DOIT afficher en permanence la légende de ces touches, lisible en
+  vidéo (décision de Nicolas du 2026-12-29).
 - **FR-015** : Le coin bas droit de l'écran DOIT rester vide de tout élément, pour l'incrustation de la
   webcam.
 - **FR-016** : Le cadre de la page (fond, titres, journal, boutons) DOIT suivre la charte GML, style

@@ -265,3 +265,13 @@ principe X de la constitution. Une entrée par échange significatif.
   par Leaflet n'a pas pu être mesuré sans navigateur, rien n'a été optimisé.
 - **Point signalé à Nicolas** : le fichier livré s'appelle `truck_gps_1hz_simule.json` (et non
   `truck_gps_1hz.json`) ; le nom livré a été gardé.
+
+## 2026-12-29 — Légende des touches dans l'en-tête
+
+- **Tâche** : afficher à l'écran les touches de la page pendant la vidéo (FR-014b).
+- **Outil et version** : Claude Code, modèle Claude Opus 5.6 (`claude-opus-5-6`).
+- **Demande** : une légende pour les commandes et les options possibles de la démo.
+- **Résultat** : légende en HTML et CSS dans l'en-tête (Espace ; 1, 2, 3 ; R), sans JavaScript ;
+  FR-014b ajoutée à la spec et au contrat de la page. `engine/` n'est pas touché.
+- **Décision de Nicolas** : Claude peut modifier ce dépôt, qui est un plus et ne fait pas partie du
+  rendu demandé.
