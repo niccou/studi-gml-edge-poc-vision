@@ -17,7 +17,7 @@ Espace ne fait pas défiler la page. Aucune action n'exige la souris.
 |-----------------|---------|
 | Gauche | HUD (affichage tête haute) : tablette `#2b2b2b`, écran `#121417` |
 | Centre et droite | Carte OpenStreetMap cadrée sur la zone et tout le trajet, contour de la zone, trace (D8), marqueur camion, marques de freinage |
-| Haut | Titre, vitesse de lecture active |
+| Haut | Titre, légende des touches (FR-014b), vitesse de lecture active |
 | Bas gauche | Journal des événements, logo GML (`assets/charte/logo-gml.svg`) |
 | Bas droite | Vide : au moins 25 % de la largeur × 30 % de la hauteur (webcam, FR-015) ; attribution OSM et contrôles de zoom déplacés hors de cette zone |
 

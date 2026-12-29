@@ -42,6 +42,30 @@ body {
 
 .page-header h1 { margin: 0; font-size: 1.6rem; color: var(--encre); }
 
+/* Key legend, readable on video: same keys as FR-014 (FR-014b). */
+.keys {
+  display: flex;
+  gap: 2rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 1.2rem;
+  white-space: nowrap;
+}
+
+.keys kbd {
+  display: inline-block;
+  min-width: 1.9rem;
+  padding: 0.05rem 0.5rem;
+  border: 1px solid var(--doux);
+  border-radius: 0.3rem;
+  background: var(--fond);
+  color: var(--encre);
+  font: inherit;
+  font-weight: 600;
+  text-align: center;
+}
+
 .playback { margin: 0; font-size: 1.1rem; color: var(--doux); }
 
 .side {
